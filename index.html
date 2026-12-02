@@ -1,0 +1,3135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS 6.5–7.0 一站式交互学习平台</title>
+  <meta name="description" content="面向六级基础重启、一年目标雅思 6.5–7.0 与职场日常流利交流的一站式交互学习平台：考试扫盲、一年路线、英美澳发音实验室、核心资料库与精选公开资源入口。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ielts_hub_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {}
+    })();
+  </script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --sidebar: #f8fafc;
+      --card-border: #e2e8f0;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f766e;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --secondary: #ffffff;
+      --secondary-foreground: #0f172a;
+      --accent: #0d9488;
+      --link: #0f766e;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #131c31;
+      --card: #111827;
+      --sidebar: #0f172a;
+      --card-border: #1e293b;
+      --border: #243044;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #2dd4bf;
+      --primary: #14b8a6;
+      --primary-foreground: #042f2e;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --accent: #2dd4bf;
+      --link: #2dd4bf;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .surface-card {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+    }
+    .surface-subtle {
+      background-color: var(--content);
+      border: 1px solid var(--border);
+    }
+    .tint-primary {
+      background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary);
+    }
+    .tint-success {
+      background-color: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+    }
+    .tint-warning {
+      background-color: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+    }
+    .tint-error {
+      background-color: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+    }
+    .nav-tab {
+      color: var(--muted-foreground);
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-tab:hover {
+      color: var(--foreground);
+    }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+    .pill-filter {
+      background-color: var(--content);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .pill-filter:hover {
+      color: var(--foreground);
+      border-color: var(--primary);
+    }
+    .pill-filter.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .progress-track {
+      background-color: var(--content);
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      background-color: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .speaking-active {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] {
+      accent-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Sticky Header & Navigation -->
+  <header class="sticky top-0 z-30 bg-[var(--background)] border-b border-[var(--border)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg btn-primary flex items-center justify-center font-bold text-sm shrink-0">
+            IE
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-semibold tracking-tight truncate">
+              IELTS 6.5–7.0 一站式学习台
+            </h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">
+              六级重启 → 1 年备考 · 职场与日常无压力交流
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Global Difficulty Level Switcher -->
+          <div class="inline-flex items-center rounded-lg surface-subtle p-0.5 text-xs" role="group" aria-label="全局难度分级">
+            <button data-level="all" class="level-btn px-2 py-1 rounded-md font-medium transition-colors" title="显示全部难度">全部难度</button>
+            <button data-level="L1" class="level-btn px-2 py-1 rounded-md font-medium transition-colors" title="L1 基础重启 · CEFR B1 · 雅思 5.0–5.5">L1 基础</button>
+            <button data-level="L2" class="level-btn px-2 py-1 rounded-md font-medium transition-colors" title="L2 进阶流利 · CEFR B2 · 雅思 6.0–6.5">L2 进阶</button>
+            <button data-level="L3" class="level-btn px-2 py-1 rounded-md font-medium transition-colors" title="L3 高分冲刺 · CEFR C1 · 雅思 7.0+">L3 冲刺</button>
+          </div>
+          <!-- Global Accent Switcher -->
+          <div class="inline-flex items-center rounded-lg surface-subtle p-0.5 text-xs" role="group" aria-label="全局发音口音">
+            <button data-accent="en-GB" class="accent-btn px-2 py-1 rounded-md font-medium transition-colors" title="英式发音（雅思主力口音）">🇬🇧 英音</button>
+            <button data-accent="en-US" class="accent-btn px-2 py-1 rounded-md font-medium transition-colors" title="美式发音（职场通用）">🇺🇸 美音</button>
+            <button data-accent="en-AU" class="accent-btn px-2 py-1 rounded-md font-medium transition-colors" title="澳式发音（雅思听力常见）">🇦🇺 澳音</button>
+          </div>
+          <button id="btn-export-data" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="导出本地学习进度 JSON">
+            备份
+          </button>
+          <label class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer" title="导入学习进度 JSON">
+            恢复
+            <input id="input-import-data" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="btn-theme-toggle" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="切换浅色/深色主题">
+            🌙
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Tab Navigation -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto whitespace-nowrap hide-scrollbar -mb-px" aria-label="主导航">
+        <button data-tab="today" class="nav-tab active px-3 py-2.5 text-sm">今日工作台</button>
+        <button data-tab="blueprint" class="nav-tab px-3 py-2.5 text-sm">考试全景扫盲</button>
+        <button data-tab="roadmap" class="nav-tab px-3 py-2.5 text-sm">一年备考路线</button>
+        <button data-tab="pronunciation" class="nav-tab px-3 py-2.5 text-sm">发音实验室</button>
+        <button data-tab="vault" class="nav-tab px-3 py-2.5 text-sm">核心资料库</button>
+        <button data-tab="resources" class="nav-tab px-3 py-2.5 text-sm">公开资源入口</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Floating Audio Status Toast -->
+  <div id="audio-toast" class="hidden fixed bottom-4 right-4 z-40 surface-card rounded-xl px-4 py-2.5 shadow-lg flex items-center gap-3 text-xs max-w-sm">
+    <span class="font-semibold text-[var(--primary)]">正在朗读</span>
+    <span id="audio-toast-text" class="truncate text-[var(--foreground)]"></span>
+    <button id="btn-stop-speech" class="btn-secondary px-2 py-1 rounded text-xs shrink-0">停止</button>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: 今日工作台 ==================== -->
+    <section id="tab-today" class="tab-panel space-y-6">
+      <!-- Beginner 3-Minute Diagnostic & IELTS Mini-Experience -->
+      <div id="diagnostic-card" class="surface-card rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs px-2 py-0.5 rounded tint-primary font-semibold">新手第 1 步</span>
+              <h2 class="text-base font-semibold">3 分钟雅思真题初体验 & 自动定级摸底</h2>
+              <span id="diag-status-badge" class="hidden text-xs px-2 py-0.5 rounded tint-success font-medium"></span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              看 500 字考试说明不如亲手做 4 道迷你题：直接体验雅思听力连读、阅读 T/F/NG 陷阱、同义替换和口语表达，做完自动推荐你的起步难度（L1/L2/L3）。
+            </p>
+          </div>
+          <button id="btn-toggle-diag" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium shrink-0">
+            收起测试
+          </button>
+        </div>
+
+        <div id="diag-body" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Q1: Listening Fill-in-the-blank -->
+            <div class="surface-subtle rounded-lg p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--primary)]">第 1 题 · 听力模拟（只放一遍 + 抓数字）</span>
+                <button id="btn-diag-audio" class="btn-primary px-2.5 py-1 rounded text-xs font-medium">▶ 播放录音</button>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">听录音，填入工作坊费用金额（填阿拉伯数字即可）：</p>
+              <div class="flex items-center gap-2 text-xs">
+                <span>Workshop fee: £</span>
+                <input id="diag-q1" type="text" placeholder="例如 30" class="surface-card rounded px-2.5 py-1 text-xs w-24 text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+                <span class="text-[var(--muted-foreground)]">(提示：注意连读和 forty/fourteen 区别)</span>
+              </div>
+              <div id="diag-fb-1" class="hidden text-xs pt-1"></div>
+            </div>
+
+            <!-- Q2: Reading T/F/NG -->
+            <div class="surface-subtle rounded-lg p-4 space-y-2.5">
+              <div class="text-xs font-semibold text-[var(--primary)]">第 2 题 · 阅读经典陷阱（TRUE / FALSE / NOT GIVEN）</div>
+              <p class="text-xs text-[var(--foreground)] leading-relaxed bg-[var(--card)] p-2.5 rounded border border-[var(--border)]">
+                "A 2025 survey of 400 engineering teams found that hybrid workers reported 18% higher job satisfaction than fully on-site staff. However, managers noted that onboarding junior developers took longer when teams rarely met in person. The report did not measure differences in annual salary."
+              </p>
+              <p class="text-xs text-[var(--muted-foreground)]">判断：<em>Hybrid engineers earn higher salaries than fully on-site engineers.</em></p>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <label class="cursor-pointer px-2.5 py-1 rounded surface-card border border-[var(--border)]"><input type="radio" name="diag-q2" value="TRUE" class="mr-1 accent-[var(--primary)]" />TRUE</label>
+                <label class="cursor-pointer px-2.5 py-1 rounded surface-card border border-[var(--border)]"><input type="radio" name="diag-q2" value="FALSE" class="mr-1 accent-[var(--primary)]" />FALSE</label>
+                <label class="cursor-pointer px-2.5 py-1 rounded surface-card border border-[var(--border)]"><input type="radio" name="diag-q2" value="NOT GIVEN" class="mr-1 accent-[var(--primary)]" />NOT GIVEN</label>
+              </div>
+              <div id="diag-fb-2" class="hidden text-xs pt-1"></div>
+            </div>
+
+            <!-- Q3: Paraphrasing -->
+            <div class="surface-subtle rounded-lg p-4 space-y-2.5">
+              <div class="text-xs font-semibold text-[var(--primary)]">第 3 题 · 雅思核心能力（同义替换识别）</div>
+              <p class="text-xs text-[var(--muted-foreground)]">题干出现 <strong>"a sharp decline in latency"</strong>，原文中哪句是它的同义替换？</p>
+              <div class="space-y-1.5 text-xs">
+                <label class="block cursor-pointer"><input type="radio" name="diag-q3" value="A" class="mr-1.5 accent-[var(--primary)]" />A. Response times dropped dramatically after the upgrade.</label>
+                <label class="block cursor-pointer"><input type="radio" name="diag-q3" value="B" class="mr-1.5 accent-[var(--primary)]" />B. Server maintenance costs rose slightly last quarter.</label>
+                <label class="block cursor-pointer"><input type="radio" name="diag-q3" value="C" class="mr-1.5 accent-[var(--primary)]" />C. Latency levels remained relatively stable all year.</label>
+              </div>
+              <div id="diag-fb-3" class="hidden text-xs pt-1"></div>
+            </div>
+
+            <!-- Q4: Speaking / Workplace Naturalness -->
+            <div class="surface-subtle rounded-lg p-4 space-y-2.5">
+              <div class="text-xs font-semibold text-[var(--primary)]">第 4 题 · 口语 & 职场地道度判断</div>
+              <p class="text-xs text-[var(--muted-foreground)]">开会或考口语 Part 3 时，想礼貌表达“我觉得这个排期有点紧”，哪句接近 Band 7.0？</p>
+              <div class="space-y-1.5 text-xs">
+                <label class="block cursor-pointer"><input type="radio" name="diag-q4" value="A" class="mr-1.5 accent-[var(--primary)]" />A. I think your plan is wrong because time is not enough.</label>
+                <label class="block cursor-pointer"><input type="radio" name="diag-q4" value="B" class="mr-1.5 accent-[var(--primary)]" />B. I see where you're coming from, though I'm slightly concerned about the timeline.</label>
+                <label class="block cursor-pointer"><input type="radio" name="diag-q4" value="C" class="mr-1.5 accent-[var(--primary)]" />C. No, I disagree very much with this schedule.</label>
+              </div>
+              <div id="diag-fb-4" class="hidden text-xs pt-1"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button id="btn-submit-diag" class="btn-primary px-4 py-2 rounded-lg text-xs font-medium">提交摸底，查看解析与推荐级别</button>
+            <div id="diag-result-bar" class="hidden flex-1 surface-subtle rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span id="diag-result-text"></span>
+              <button id="btn-apply-diag-level" class="btn-primary px-3 py-1.5 rounded-md text-xs font-medium shrink-0">一键按推荐级别配置学习台</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Summary Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)] font-medium">为你定位的推荐目标</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span class="text-2xl font-bold tracking-tight">雅思 6.5 – 7.0</span>
+              <span class="text-xs px-2 py-0.5 rounded-md tint-primary font-medium">CEFR B2+ / C1</span>
+            </div>
+            <p class="mt-2 text-xs text-[var(--muted-foreground)]">
+              总分 6.5 且听说 6.5+ 即可胜任全英文日常沟通与跨国职场会议；7.0 代表观点清晰、几乎无交流障碍。
+            </p>
+          </div>
+          <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">预估当前起点</span>
+            <span class="font-medium">Band 5.0–5.5（四年前低分六级）</span>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-[var(--muted-foreground)] font-medium">一年备考总进度</span>
+              <span id="kpi-roadmap-pct" class="text-sm font-semibold tabular-nums">0%</span>
+            </div>
+            <div class="mt-2 h-2.5 rounded-full progress-track overflow-hidden">
+              <div id="kpi-roadmap-bar" class="h-full progress-fill" style="width: 0%"></div>
+            </div>
+            <p id="kpi-roadmap-detail" class="mt-2 text-xs text-[var(--muted-foreground)]">
+              已完成 0 / 16 个阶段里程碑
+            </p>
+          </div>
+          <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">已掌握核心同义替换</span>
+            <span id="kpi-vocab-mastered" class="font-medium tabular-nums">0 / 26 组</span>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-[var(--muted-foreground)] font-medium">今日微学习打卡</span>
+              <span id="kpi-streak" class="text-xs px-2 py-0.5 rounded-md tint-success font-medium">累计打卡 0 天</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="kpi-today-done" class="text-2xl font-bold tabular-nums">0 / 4</span>
+              <span id="kpi-today-mode-note" class="text-xs text-[var(--muted-foreground)]">项（标准 50 分钟/天）</span>
+            </div>
+            <p class="mt-1.5 text-xs text-[var(--muted-foreground)]">
+              语言靠不断线：平日跑标准 50 分钟，加班日切「15 分钟保底版」一样算打卡！
+            </p>
+          </div>
+          <button id="btn-complete-day" class="btn-primary w-full py-2 rounded-lg text-xs font-medium">
+            记录今日已完成打卡
+          </button>
+        </div>
+      </div>
+
+      <!-- Daily Workflow & Quick Practice -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Daily Routine Checklist with Standard / Overtime Mode -->
+        <div class="lg:col-span-7 surface-card rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="daily-routine-heading" class="text-base font-semibold">每日 50 分钟标准学习流</h2>
+              <p id="daily-routine-sub" class="text-xs text-[var(--muted-foreground)]">每天按顺序勾完，不用纠结今天该学什么</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="inline-flex rounded-lg surface-subtle p-0.5 text-xs" role="group" aria-label="每日时长模式">
+                <button data-dmode="standard" class="dmode-btn px-2.5 py-1 rounded-md font-medium">标准 50m</button>
+                <button data-dmode="overtime" class="dmode-btn px-2.5 py-1 rounded-md font-medium">加班保底 15m</button>
+              </div>
+              <button id="btn-reset-today" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline">重置</button>
+            </div>
+          </div>
+
+          <div id="daily-checklist" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Daily Pronunciation & Expression Spotlight -->
+        <div class="lg:col-span-5 surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">今日发音与表达热身</span>
+              <button id="btn-next-spotlight" class="text-xs text-[var(--link)] hover:underline">换一句</button>
+            </div>
+            <div id="spotlight-container" class="space-y-3"></div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--border)] flex flex-wrap gap-2">
+            <button data-jump="blueprint" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">看小白避坑指南 →</button>
+            <button data-jump="pronunciation" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">进入精听跟读台 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 考试全景扫盲 ==================== -->
+    <section id="tab-blueprint" class="tab-panel hidden space-y-6">
+      <div class="surface-card rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="max-w-2xl space-y-1">
+            <h2 class="text-lg font-semibold">雅思（IELTS）到底考什么？</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">
+              雅思由剑桥大学英语考评部、英国文化教育协会（BC）和 IDP 联合主办，满分 9 分，考 <strong>听力、阅读、写作、口语</strong> 四科。它比四六级更贴近真实生活与职场——<strong>听力有英/澳/美多口音，口语是和真人考官一对一聊天，阅读和写作考逻辑与同义改写</strong>。
+            </p>
+          </div>
+          <div class="surface-subtle rounded-lg px-4 py-3 text-xs space-y-1 shrink-0">
+            <div class="font-semibold">考试形式（2026 主流：机考）</div>
+            <div class="text-[var(--muted-foreground)]">总时长约 2 小时 45 分钟</div>
+            <div class="text-[var(--muted-foreground)]">成绩有效期：2 年 · 机考 1–5 天出分</div>
+          </div>
+        </div>
+
+        <!-- Academic vs General Training -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="surface-subtle rounded-lg p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm">A 类（Academic 学术类）</span>
+              <span class="text-xs px-2 py-0.5 rounded tint-primary">留学 / 外企普遍认可</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              听力、口语与 G 类完全相同。阅读为 3 篇学术科普长文；写作 Task 1 为<strong>图表/流程图分析</strong>（非常适合职场写数据汇报）。
+            </p>
+          </div>
+          <div class="surface-subtle rounded-lg p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm">G 类（General Training 培训类）</span>
+              <span class="text-xs px-2 py-0.5 rounded tint-success">技术移民 / 日常工作</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              听力、口语与 A 类相同。阅读偏公告、职场手册与生活文章；写作 Task 1 为<strong>书信/邮件写作</strong>（投诉、请假、工作沟通，极实用）。
+            </p>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          💡 <strong>选哪类？</strong>如果不确定未来是否出国读研，建议按 <strong>A 类准备</strong>（覆盖面更广、词汇更有深度）；若明确只为日常/职场沟通或海外技术移民，<strong>G 类</strong>实用性最高。前 6 个月的基础能力提升两者 100% 通用！
+        </p>
+
+        <!-- 3-Tier Difficulty Grading Standard -->
+        <div class="pt-3 border-t border-[var(--border)] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">本平台三级难度体系（国际 CEFR ↔ 雅思分数对照）</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">点击顶部「L1 / L2 / L3」可全局按难度筛选资料与资源</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="surface-subtle rounded-lg p-3.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold">L1 基础重启</span>
+                <span class="px-2 py-0.5 rounded tint-success font-medium">B1 · 5.0–5.5</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">对应第 1–3 个月（刚重启六级）：重点纠音、日常高频词搭配、BBC 慢速精听与基础站会表达。</p>
+            </div>
+            <div class="surface-subtle rounded-lg p-3.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold">L2 进阶流利</span>
+                <span class="px-2 py-0.5 rounded tint-primary font-medium">B2 · 6.0–6.5</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">对应第 4–8 个月（职场过关线）：攻克连读弱读、同义替换、Part 1/2 完整陈述与多国口音对话。</p>
+            </div>
+            <div class="surface-subtle rounded-lg p-3.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold">L3 高分冲刺</span>
+                <span class="px-2 py-0.5 rounded tint-warning font-medium">C1 · 7.0+</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">对应第 9–12 个月（自如交流）：重音语调、深度技术/AI 博客精读、MIT 学术讲座与复杂辩证表达。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Skills Breakdown -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="skills-breakdown-grid"></div>
+
+      <!-- Interactive Band Score Calculator & Target Guide -->
+      <div class="surface-card rounded-xl p-5 space-y-5">
+        <div>
+          <h3 class="text-base font-semibold">交互式雅思总分与职场水平评估器</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">拖动四科分数，直观理解雅思计分规则（.25 进 .5，.75 进整数）及对应的真实交流能力</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="surface-subtle rounded-lg p-3.5 space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium">Listening 听力</span>
+                <span id="calc-val-L" class="font-bold text-[var(--primary)] tabular-nums">7.0</span>
+              </div>
+              <input id="calc-L" type="range" min="4" max="9" step="0.5" value="7.0" class="w-full" />
+              <div class="text-xs text-[var(--muted-foreground)]">40 题答对约 <span id="calc-raw-L" class="font-medium text-[var(--foreground)]">30–31</span> 题</div>
+            </div>
+
+            <div class="surface-subtle rounded-lg p-3.5 space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium">Reading 阅读（A 类）</span>
+                <span id="calc-val-R" class="font-bold text-[var(--primary)] tabular-nums">7.0</span>
+              </div>
+              <input id="calc-R" type="range" min="4" max="9" step="0.5" value="7.0" class="w-full" />
+              <div class="text-xs text-[var(--muted-foreground)]">40 题答对约 <span id="calc-raw-R" class="font-medium text-[var(--foreground)]">30–32</span> 题</div>
+            </div>
+
+            <div class="surface-subtle rounded-lg p-3.5 space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium">Writing 写作</span>
+                <span id="calc-val-W" class="font-bold text-[var(--primary)] tabular-nums">6.0</span>
+              </div>
+              <input id="calc-W" type="range" min="4" max="9" step="0.5" value="6.0" class="w-full" />
+              <div class="text-xs text-[var(--muted-foreground)]">逻辑清晰 + 无严重语法错误即可 6.0–6.5</div>
+            </div>
+
+            <div class="surface-subtle rounded-lg p-3.5 space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium">Speaking 口语</span>
+                <span id="calc-val-S" class="font-bold text-[var(--primary)] tabular-nums">6.5</span>
+              </div>
+              <input id="calc-S" type="range" min="4" max="9" step="0.5" value="6.5" class="w-full" />
+              <div class="text-xs text-[var(--muted-foreground)]">重在流利沟通与自然搭配，不要求零口音</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 surface-subtle rounded-xl p-5 space-y-3">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs text-[var(--muted-foreground)]">计算总分（Overall Band）</span>
+              <span id="calc-cefr" class="text-xs px-2 py-0.5 rounded tint-primary font-medium">CEFR B2+</span>
+            </div>
+            <div class="flex items-baseline gap-3">
+              <span id="calc-overall" class="text-4xl font-bold tracking-tight tabular-nums">6.5</span>
+              <span id="calc-avg" class="text-xs text-[var(--muted-foreground)] tabular-nums">四科均分 6.63</span>
+            </div>
+            <div id="calc-desc" class="text-xs text-[var(--foreground)] leading-relaxed"></div>
+            <div id="calc-tip" class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beginner Self-Study Pitfall & Practical Decision Guide -->
+      <div class="surface-card rounded-xl p-5 space-y-4">
+        <div>
+          <h3 class="text-base font-semibold">小白自学避坑指南（省钱 · 防割韭菜 · 少走弯路）</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">第一次备考最容易花冤枉钱或纠结的 4 个现实问题，直接给结论</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="surface-subtle rounded-lg p-4 space-y-1.5">
+            <div class="font-semibold text-sm text-[var(--foreground)]">1. 要不要花大几千报培训班？</div>
+            <p class="text-[var(--muted-foreground)]"><strong>不需要！</strong>你有六级基础且备考周期长达 1 年，90% 的进步靠自己每天精听、跟读和复盘。真要花钱，只建议在<strong>考前 1–2 个月</strong>花几百块约 2–3 次 1v1 外教模拟口语适应真人紧张感，写作和日常口语直接用本平台的「AI 考官批改助手」。</p>
+          </div>
+          <div class="surface-subtle rounded-lg p-4 space-y-1.5">
+            <div class="font-semibold text-sm text-[var(--foreground)]">2. 只需要买哪些书？（极简书单）</div>
+            <p class="text-[var(--muted-foreground)]"><strong>前 6 个月一分钱不用花</strong>（BBC + 本平台 + 公开资源全免费）。第 7 个月开始只需买正版<strong>《剑桥雅思真题 14–19》</strong>即可。千万别买厚厚的大部头单词书从 Abandon 开始背——背了不会用，考场也听不出来。</p>
+          </div>
+          <div class="surface-subtle rounded-lg p-4 space-y-1.5">
+            <div class="font-semibold text-sm text-[var(--foreground)]">3. 选机考还是纸笔考？</div>
+            <p class="text-[var(--muted-foreground)]"><strong>计算机从业者闭眼选机考！</strong>优势巨大：写作直接键盘打字+复制粘贴改结构+实时统计字数；阅读左文右题不用翻页且支持文字高亮；出分只要 1–5 天；场次多几乎天天可报。</p>
+          </div>
+          <div class="surface-subtle rounded-lg p-4 space-y-1.5">
+            <div class="font-semibold text-sm text-[var(--foreground)]">4. 报名费贵吗？什么时候报名？</div>
+            <p class="text-[var(--muted-foreground)]">单次报名费约 ¥2170，属于“裸考心疼”的价格。防拖延最佳做法：<strong>第 9 个月模考稳定 6.0+ 时，提前 1–2 个月果断锁考位</strong>，用明确的 Deadline 逼自己完成最后两个月冲刺。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 一年备考路线 ==================== -->
+    <section id="tab-roadmap" class="tab-panel hidden space-y-6">
+      <div class="surface-card rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1 max-w-2xl">
+          <h2 class="text-lg font-semibold">52 周（1 年）分阶段备考路线图</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            专为「四年前低分六级 + 每天 45–60 分钟」设计。先用 6 个月真正把听、说、读、发音底子打牢，后 6 个月自然过渡到雅思真题提分，避免“考完还是哑巴英语”。
+          </p>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-[var(--muted-foreground)]">里程碑完成度</div>
+          <div id="roadmap-header-count" class="text-xl font-bold tabular-nums">0 / 16</div>
+        </div>
+      </div>
+
+      <div id="roadmap-phases" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: 发音实验室 ==================== -->
+    <section id="tab-pronunciation" class="tab-panel hidden space-y-6">
+      <!-- Audio Control Bar -->
+      <div class="surface-card rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold">发音实验室 & 影子跟读台（Shadowing Lab）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              支持英/美/澳多口音切换、变速播放、单句循环与麦克风录音对比。随时一键跳转 YouGlish 听真实母语者语境发音。
+            </p>
+          </div>
+          <div id="voice-status-badge" class="text-xs px-2.5 py-1 rounded-md surface-subtle text-[var(--muted-foreground)]">
+            正在检测系统语音引擎...
+          </div>
+        </div>
+
+        <!-- Speed, Voice & Loop Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[var(--border)]">
+          <div class="space-y-1">
+            <label for="tts-rate" class="text-xs text-[var(--muted-foreground)] flex justify-between">
+              <span>朗读语速</span>
+              <span id="tts-rate-label" class="font-semibold text-[var(--foreground)] tabular-nums">0.95x（自然偏慢）</span>
+            </label>
+            <input id="tts-rate" type="range" min="0.65" max="1.25" step="0.05" value="0.95" class="w-full" />
+          </div>
+
+          <div class="space-y-1">
+            <label for="tts-voice-select" class="text-xs text-[var(--muted-foreground)] block">当前口音可用声音</label>
+            <select id="tts-voice-select" class="w-full surface-subtle rounded-lg px-2.5 py-1.5 text-xs text-[var(--foreground)] focus:outline-none">
+              <option value="">默认系统英语语音</option>
+            </select>
+          </div>
+
+          <div class="flex items-end gap-2">
+            <button id="btn-toggle-loop" class="btn-secondary flex-1 py-1.5 px-3 rounded-lg text-xs font-medium">
+              单句循环：关
+            </button>
+            <button id="btn-stop-all" class="btn-secondary py-1.5 px-3 rounded-lg text-xs font-medium">
+              停止播放
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Custom Reader + Shadowing Recorder -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 surface-card rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">自定义词句朗读 & 真人语境查词</h3>
+            <div class="flex gap-1.5">
+              <button class="sample-sentence-btn text-xs px-2 py-1 rounded surface-subtle hover:border-[var(--primary)]" data-text="Could you walk me through the main challenges we're facing in this quarter?">职场例句</button>
+              <button class="sample-sentence-btn text-xs px-2 py-1 rounded surface-subtle hover:border-[var(--primary)]" data-text="To be honest, I wasn't keen on working remotely at first, but it has significantly improved my work-life balance.">雅思口语</button>
+            </div>
+          </div>
+          <textarea id="custom-tts-input" rows="3" class="w-full surface-subtle rounded-lg p-3 text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" placeholder="输入任意英文单词、短语或句子，点击朗读或查真人发音示例...">From my perspective, lifelong learning is essential because technology evolves at an unprecedented pace.</textarea>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-play-custom" class="btn-primary px-4 py-2 rounded-lg text-xs font-medium">▶ 朗读这段英文</button>
+            <button id="btn-guided-shadow" class="btn-secondary px-3 py-2 rounded-lg text-xs font-medium" title="自动按 0.8x 慢听 → 停顿 2.8 秒跟读 → 1.0x 原速复听">🔁 三步节奏跟读</button>
+            <button id="btn-dict-api" class="btn-secondary px-3 py-2 rounded-lg text-xs font-medium" title="在线查询单词音标、释义与真人 MP3 发音（Free Dictionary API）">📖 查真人音标与 MP3</button>
+            <button id="btn-lookup-youglish" class="btn-secondary px-3 py-2 rounded-lg text-xs font-medium">YouGlish 视频 ↗</button>
+            <button id="btn-lookup-cambridge" class="btn-secondary px-3 py-2 rounded-lg text-xs font-medium">剑桥词典 ↗</button>
+          </div>
+          <div id="guided-shadow-status" class="hidden text-xs px-3 py-2 rounded-lg tint-primary font-medium"></div>
+          <div id="dict-api-result" class="hidden surface-subtle rounded-lg p-3 text-xs space-y-2"></div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            💡 <strong>小白零门槛跟读法</strong>：点击「三步节奏跟读」，系统会自动 <code>0.8x 慢听</code> → <code>留白 2.5 秒让你张嘴跟读</code> → <code>1.0x 原速核对</code>，配合右侧录音回听效果翻倍。
+          </p>
+        </div>
+
+        <!-- Shadowing Recorder -->
+        <div class="lg:col-span-5 surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <h3 class="text-sm font-semibold">跟读录音自检台</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              录下自己的朗读，马上回听对比。口语提分最快的方法就是“听自己录音找卡顿和吞音”。
+            </p>
+          </div>
+
+          <div class="surface-subtle rounded-lg p-4 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span id="rec-status" class="font-medium text-[var(--muted-foreground)]">准备就绪</span>
+              <span id="rec-timer" class="font-mono tabular-nums text-[var(--foreground)]">00:00</span>
+            </div>
+            <div class="flex gap-2">
+              <button id="btn-rec-start" class="btn-primary flex-1 py-2 rounded-lg text-xs font-medium">🎙 开始录音</button>
+              <button id="btn-rec-stop" disabled class="btn-secondary flex-1 py-2 rounded-lg text-xs font-medium opacity-50 cursor-not-allowed">⏹ 停止</button>
+            </div>
+            <div id="rec-playback-wrap" class="hidden pt-2 border-t border-[var(--border)] space-y-1.5">
+              <div class="text-xs text-[var(--muted-foreground)]">最近一次录音回放：</div>
+              <audio id="rec-audio" controls class="w-full h-8"></audio>
+            </div>
+            <p id="rec-hint" class="text-xs text-[var(--muted-foreground)] hidden"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tabs inside Pronunciation Lab -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <button data-pron-cat="traps" class="pron-cat-btn pill-filter active px-3 py-1.5 rounded-lg text-xs font-medium">① 必改核心·易错音 (L1)</button>
+          <button data-pron-cat="connected" class="pron-cat-btn pill-filter px-3 py-1.5 rounded-lg text-xs font-medium">② 听力关键·连读弱读 (L2)</button>
+          <button data-pron-cat="stress" class="pron-cat-btn pill-filter px-3 py-1.5 rounded-lg text-xs font-medium">③ 进阶润色·重音语调 (L3)</button>
+          <button data-pron-cat="dictation" class="pron-cat-btn pill-filter px-3 py-1.5 rounded-lg text-xs font-medium">🎯 精听挖空听写（实战）</button>
+        </div>
+
+        <div id="pron-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 核心资料库 ==================== -->
+    <section id="tab-vault" class="tab-panel hidden space-y-6">
+      <!-- Vault Sub-Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button data-vault-sub="paraphrase" class="vault-sub-btn pill-filter active px-3.5 py-2 rounded-lg text-xs font-medium">同义替换 & 个人词卡</button>
+          <button data-vault-sub="speaking" class="vault-sub-btn pill-filter px-3.5 py-2 rounded-lg text-xs font-medium">口语高频话题 & 提分对比</button>
+          <button data-vault-sub="writing" class="vault-sub-btn pill-filter px-3.5 py-2 rounded-lg text-xs font-medium">写作核心结构 & 职场句型</button>
+          <button data-vault-sub="ai_grader" class="vault-sub-btn pill-filter px-3.5 py-2 rounded-lg text-xs font-medium">🤖 AI 考官批改助手</button>
+        </div>
+      </div>
+
+      <!-- Vault 1: Paraphrase Flashcards + Active Recall + Custom Cards -->
+      <div id="vault-paraphrase" class="vault-panel space-y-4">
+        <div class="surface-card rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs text-[var(--muted-foreground)]">主题：</span>
+              <button data-vtopic="all" class="vtopic-btn pill-filter active px-2.5 py-1 rounded text-xs">全部</button>
+              <button data-vtopic="custom" class="vtopic-btn pill-filter px-2.5 py-1 rounded text-xs">★ 我的自建卡</button>
+              <button data-vtopic="tech_ai" class="vtopic-btn pill-filter px-2.5 py-1 rounded text-xs">软件开发 & AI</button>
+              <button data-vtopic="work" class="vtopic-btn pill-filter px-2.5 py-1 rounded text-xs">通用职场</button>
+              <button data-vtopic="daily" class="vtopic-btn pill-filter px-2.5 py-1 rounded text-xs">日常交流</button>
+              <button data-vtopic="trend" class="vtopic-btn pill-filter px-2.5 py-1 rounded text-xs">数据与趋势</button>
+              <button data-vtopic="society" class="vtopic-btn pill-filter px-2.5 py-1 rounded text-xs">科技与社会</button>
+            </div>
+            <input id="vocab-search" type="search" placeholder="搜索英文或中文..." class="surface-subtle rounded-lg px-3 py-1.5 text-xs text-[var(--foreground)] w-full sm:w-48 focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-toggle-recall" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">
+                👁 自测翻面模式：关（先遮挡后回忆）
+              </button>
+              <button id="btn-toggle-add-card" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium">
+                ＋ 添加我的生词 / 错题卡
+              </button>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)]">在精听、外刊或工作中卡壳的表达，随时记进来反复听读！</span>
+          </div>
+
+          <!-- Collapsible Custom Card Creator -->
+          <form id="add-card-form" class="hidden pt-3 border-t border-[var(--border)] space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label class="block text-[var(--muted-foreground)] mb-1">常见低分词 / 中文触发词 *</label>
+                <input id="new-card-base" type="text" required placeholder="如：上线灰度 / 复盘事故" class="w-full surface-subtle rounded-lg px-3 py-1.5 text-xs text-[var(--foreground)]" />
+              </div>
+              <div>
+                <label class="block text-[var(--muted-foreground)] mb-1">地道英文表达（多个用逗号隔开）*</label>
+                <input id="new-card-upgrades" type="text" required placeholder="如：post-mortem, canary release" class="w-full surface-subtle rounded-lg px-3 py-1.5 text-xs text-[var(--foreground)]" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[var(--muted-foreground)] mb-1">分类</label>
+                  <select id="new-card-topic" class="w-full surface-subtle rounded-lg px-2 py-1.5 text-xs text-[var(--foreground)]">
+                    <option value="tech_ai">软件开发 & AI</option>
+                    <option value="work">通用职场</option>
+                    <option value="daily">日常交流</option>
+                    <option value="trend">数据与趋势</option>
+                    <option value="society">科技与社会</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[var(--muted-foreground)] mb-1">难度</label>
+                  <select id="new-card-level" class="w-full surface-subtle rounded-lg px-2 py-1.5 text-xs text-[var(--foreground)]">
+                    <option value="L1">L1 基础</option>
+                    <option value="L2" selected>L2 进阶</option>
+                    <option value="L3">L3 冲刺</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block text-[var(--muted-foreground)] mb-1">中文释义 / 用法备注</label>
+                <input id="new-card-zh" type="text" placeholder="如：故障复盘报告、金丝雀发布" class="w-full surface-subtle rounded-lg px-3 py-1.5 text-xs text-[var(--foreground)]" />
+              </div>
+              <div>
+                <label class="block text-[var(--muted-foreground)] mb-1">例句（支持英/美/澳一键朗读）</label>
+                <input id="new-card-example" type="text" placeholder="如：We ran a blameless post-mortem after the outage." class="w-full surface-subtle rounded-lg px-3 py-1.5 text-xs text-[var(--foreground)]" />
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="submit" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-medium">保存到我的词库</button>
+              <button type="button" id="btn-cancel-add-card" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">取消</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="paraphrase-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Vault 2: Speaking Topics & 1min/2min Simulator -->
+      <div id="vault-speaking" class="vault-panel hidden space-y-4">
+        <div class="surface-card rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h3 class="text-sm font-semibold">Part 2 考场计时器（1 分钟准备 + 2 分钟陈述）</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">点击下方任意话题卡练习，对照「Band 5.5 常见中式表达 → Band 7.0 自然地道表达」升级语料</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="speaking-timer-display" class="font-mono text-lg font-bold tabular-nums px-3 py-1 rounded-lg surface-subtle">01:00</span>
+            <button id="btn-timer-prep" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">1分准备</button>
+            <button id="btn-timer-talk" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium">2分作答</button>
+            <button id="btn-timer-stop" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">重置</button>
+          </div>
+        </div>
+        <div id="speaking-cards-list" class="space-y-4"></div>
+      </div>
+
+      <!-- Vault 3: Writing Toolkit -->
+      <div id="vault-writing" class="vault-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="surface-card rounded-xl p-5 space-y-3">
+            <h3 class="text-base font-semibold">大作文（Task 2）万能主体段：PEEL 法则</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">雅思 6.5–7.0 不需要华丽长难词，考官最看重<strong>论点清晰 + 逻辑连贯</strong>。每个主体段严格按 4 步写 4–5 句话即可：</p>
+            <div class="space-y-2.5 text-xs">
+              <div class="surface-subtle rounded-lg p-3">
+                <div class="font-semibold text-[var(--primary)]">P · Point（中心句）</div>
+                <p class="mt-1 text-[var(--muted-foreground)]">一句话亮明本段核心观点。例：<em>One major advantage of remote work is the substantial reduction in commuting time.</em></p>
+              </div>
+              <div class="surface-subtle rounded-lg p-3">
+                <div class="font-semibold text-[var(--primary)]">E · Explain（因果展开）</div>
+                <p class="mt-1 text-[var(--muted-foreground)]">解释为什么/如何发生。例：<em>Without spending hours in traffic, employees can allocate more energy to deep work and personal well-being.</em></p>
+              </div>
+              <div class="surface-subtle rounded-lg p-3">
+                <div class="font-semibold text-[var(--primary)]">E · Example（具体举例）</div>
+                <p class="mt-1 text-[var(--muted-foreground)]">给一个真实或合理的职场/生活例子。例：<em>For instance, many software teams report higher productivity when engineers work from home two days a week.</em></p>
+              </div>
+              <div class="surface-subtle rounded-lg p-3">
+                <div class="font-semibold text-[var(--primary)]">L · Link（回扣题目）</div>
+                <p class="mt-1 text-[var(--muted-foreground)]">收束并呼应主题。例：<em>Therefore, flexible work arrangements benefit both staff morale and organizational output.</em></p>
+              </div>
+            </div>
+            <button id="btn-read-peel" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">▶ 朗读完整 PEEL 示范段</button>
+          </div>
+
+          <div class="surface-card rounded-xl p-5 space-y-3">
+            <h3 class="text-base font-semibold">小作文（Task 1）高频实用表达</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">A 类图表题（汇报数据极有用）与 G 类书信题（写英文邮件极有用）高频骨架：</p>
+            <div id="writing-expressions-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vault 4: AI Examiner Prompt Generator -->
+      <div id="vault-ai_grader" class="vault-panel hidden space-y-4">
+        <div class="surface-card rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 class="text-base font-semibold">AI 雅思考官批改 Prompt 生成器（零成本解决“没人改”）</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                写完作文、或把口语录音转成文字贴进来，自动拼装严格按雅思官方 4 项评分标准设计的指令，一键复制发给任意 AI 即可拿到精准估分 + 逐句 7.0 改写！
+              </p>
+            </div>
+            <button id="btn-fill-grader-sample" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium shrink-0">
+              填入小白示例草稿
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button data-gmode="task2" class="gmode-btn pill-filter active px-3 py-1.5 rounded-lg text-xs font-medium">写作 Task 2 大作文</button>
+            <button data-gmode="task1" class="gmode-btn pill-filter px-3 py-1.5 rounded-lg text-xs font-medium">写作 Task 1 图表/书信</button>
+            <button data-gmode="speaking" class="gmode-btn pill-filter px-3 py-1.5 rounded-lg text-xs font-medium">口语回答逐句批改</button>
+            <button data-gmode="workplace" class="gmode-btn pill-filter px-3 py-1.5 rounded-lg text-xs font-medium">职场邮件 / 技术文档润色</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="space-y-3">
+              <div>
+                <label for="grader-topic" class="block text-xs text-[var(--muted-foreground)] mb-1">题目 / 场景说明</label>
+                <input id="grader-topic" type="text" placeholder="粘贴雅思题目或工作沟通场景..." class="w-full surface-subtle rounded-lg px-3 py-2 text-xs text-[var(--foreground)]" />
+              </div>
+              <div>
+                <label for="grader-draft" class="block text-xs text-[var(--muted-foreground)] mb-1">你的英文草稿 / 口语转写稿</label>
+                <textarea id="grader-draft" rows="7" placeholder="在这里写下你的英文内容（哪怕只有 4–5 句话也能批改）..." class="w-full surface-subtle rounded-lg p-3 text-xs text-[var(--foreground)]"></textarea>
+              </div>
+            </div>
+
+            <div class="space-y-2 flex flex-col">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[var(--primary)]">生成的考官批改 Prompt（实时同步）</span>
+                <button id="btn-copy-prompt" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium">📋 一键复制 Prompt</button>
+              </div>
+              <textarea id="grader-output" rows="10" readonly class="w-full flex-1 surface-subtle rounded-lg p-3 text-xs font-mono text-[var(--foreground)]"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: 公开资源入口 ==================== -->
+    <section id="tab-resources" class="tab-panel hidden space-y-6">
+      <div class="surface-card rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold">精选免费公开学习资源入口</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              只保留经得起检验的官方/高质量免费站点，每条都标明了「适合阶段」与「具体用法」，拒绝资源囤积症。
+            </p>
+          </div>
+          <button id="btn-filter-bookmarks" class="pill-filter px-3 py-1.5 rounded-lg text-xs font-medium">
+            ★ 只看我的常用收藏
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button data-rcat="all" class="rcat-btn pill-filter active px-2.5 py-1 rounded text-xs">全部</button>
+            <button data-rcat="official" class="rcat-btn pill-filter px-2.5 py-1 rounded text-xs">官方与定级</button>
+            <button data-rcat="listening" class="rcat-btn pill-filter px-2.5 py-1 rounded text-xs">听力与精听</button>
+            <button data-rcat="pronunciation" class="rcat-btn pill-filter px-2.5 py-1 rounded text-xs">发音与词典</button>
+            <button data-rcat="speaking" class="rcat-btn pill-filter px-2.5 py-1 rounded text-xs">口语与交流</button>
+            <button data-rcat="reading_writing" class="rcat-btn pill-filter px-2.5 py-1 rounded text-xs">阅读与写作</button>
+            <button data-rcat="tech_ai" class="rcat-btn pill-filter px-2.5 py-1 rounded text-xs">计算机 & AI 语料</button>
+          </div>
+          <input id="resource-search" type="search" placeholder="筛选资源名称或用途..." class="surface-subtle rounded-lg px-3 py-1.5 text-xs text-[var(--foreground)] w-full sm:w-52 focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+
+        <div class="surface-subtle rounded-lg p-3.5 text-xs text-[var(--muted-foreground)] space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">资料来源说明（透明可溯源）</div>
+          <p>
+            ① <strong>本平台内置资料</strong>：考试规则依据 IELTS 官方公开评分标准整理；发音卡、同义替换、口语与写作范例均为面向雅思 6.5–7.0 与计算机职场场景编写的原创示范语料，零版权风险。
+            ② <strong>下方外部入口</strong>：全部直链官方/权威免费公开网站（BC、BBC、YouGlish、Cambridge、MIT OCW、AI 技术博客等）。
+            ③ <strong>后半年真题与自建扩充</strong>：刷真题建议自行购买正版《剑桥雅思真题 14–19》；如果后续部署为个人站点，可接入开源词典 <code>ECDICT</code> / <code>Free Dictionary API</code> + <code>Edge TTS</code> 持续自动扩充词卡。
+          </p>
+        </div>
+      </div>
+
+      <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-6 border-t border-[var(--border)] mt-8 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+    <span>所有学习进度、词汇掌握状态与资源收藏均保存在当前浏览器本地，支持随时 JSON 备份与恢复。</span>
+    <span>建议节奏：每天 50 分钟 · 坚持 52 周 · 目标 IELTS 6.5–7.0</span>
+  </footer>
+
+<script>
+(() => {
+  // ==================== SAFE STORAGE ====================
+  const STORAGE_KEY = 'ielts_hub_state_v1';
+  const defaultState = {
+    accent: 'en-GB',
+    level: 'all', // 'all' | 'L1' | 'L2' | 'L3'
+    dailyMode: 'standard', // 'standard' | 'overtime'
+    rate: 0.95,
+    todayDate: new Date().toISOString().slice(0, 10),
+    dailyChecks: {},
+    streakDays: 0,
+    lastCompletedDate: null,
+    roadmapChecks: {},
+    vocabMastery: {}, // id -> 'new' | 'learning' | 'mastered'
+    customCards: [], // user-created flashcards
+    diagCompleted: false,
+    diagLevel: null,
+    diagCollapsed: false,
+    bookmarks: ['bbc-6min', 'youglish', 'bc-learn', 'cambridge-dict']
+  };
+
+  const LEVEL_META = {
+    L1: { short: 'L1 · B1 (5.0–5.5)', label: 'L1 基础重启', cls: 'tint-success' },
+    L2: { short: 'L2 · B2 (6.0–6.5)', label: 'L2 进阶流利', cls: 'tint-primary' },
+    L3: { short: 'L3 · C1 (7.0+)', label: 'L3 高分冲刺', cls: 'tint-warning' }
+  };
+
+  function renderLevelBadge(level) {
+    const meta = LEVEL_META[level];
+    if (!meta) return '';
+    return `<span class="text-xs px-2 py-0.5 rounded font-medium shrink-0 ${meta.cls}">${meta.short}</span>`;
+  }
+
+  function matchesLevel(itemLevel) {
+    return state.level === 'all' || itemLevel === state.level;
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      const merged = { ...structuredClone(defaultState), ...parsed };
+      if (!Array.isArray(merged.customCards)) merged.customCards = [];
+      const today = new Date().toISOString().slice(0, 10);
+      if (merged.todayDate !== today) {
+        merged.todayDate = today;
+        merged.dailyChecks = {};
+      }
+      return merged;
+    } catch {
+      return structuredClone(defaultState);
+    }
+  }
+
+  let state = loadState();
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore restricted storage environments gracefully
+    }
+  }
+
+  // ==================== DATA DEFINITIONS ====================
+  const DAILY_TASKS = [
+    {
+      id: 'd1',
+      duration: '10 分钟',
+      title: '同义替换 & 自测翻面复习',
+      desc: '打开「核心资料库」开启自测翻面模式，抽查 5 组同义替换或自建词卡，大声造一个工作/生活例句。',
+      jump: 'vault'
+    },
+    {
+      id: 'd2',
+      duration: '20 分钟',
+      title: '精听挖空 + 影子跟读（输入核心）',
+      desc: '先在「发音实验室」做 2 句站内精听挖空热身，再去 BBC 6 Minute English 精听 1–2 分钟片段。',
+      jump: 'pronunciation'
+    },
+    {
+      id: 'd3',
+      duration: '15 分钟',
+      title: '发音自检 / 开口输出（打破哑巴英语）',
+      desc: '用「三步节奏跟读」练 2 句示范，再用录音台回答 1 道雅思口语 Part 1/2 题目，回听改错。',
+      jump: 'pronunciation'
+    },
+    {
+      id: 'd4',
+      duration: '5 分钟',
+      title: '职场/写作微输出 + AI 批改',
+      desc: '用今天学到的 1 个新搭配写 3 句话，丢进「AI 考官批改助手」生成 Prompt 查语法和地道度。',
+      jump: 'vault'
+    }
+  ];
+
+  const DAILY_TASKS_OVERTIME = [
+    {
+      id: 'o1',
+      duration: '5 分钟',
+      title: '翻面快刷 5 张核心词卡',
+      desc: '通勤或睡前打开「核心资料库」翻面模式，只回忆 5 张未掌握卡片，保持词汇热度。',
+      jump: 'vault'
+    },
+    {
+      id: 'o2',
+      duration: '5 分钟',
+      title: '站内精听挖空 2 句',
+      desc: '打开「发音实验室 → 精听挖空听写」，不用跳转外部网站，5 分钟完成 2 句连读听写。',
+      jump: 'pronunciation'
+    },
+    {
+      id: 'o3',
+      duration: '5 分钟',
+      title: '三步跟读 2 句保持嘴感',
+      desc: '点「今日热身」或跟读台「三步节奏跟读」大声跟读 2 句，不断签就是胜利！',
+      jump: 'pronunciation'
+    }
+  ];
+
+  const DICTATION_EXERCISES = [
+    {
+      id: 'dic1',
+      level: 'L1',
+      title: '雅思听力 Part 1 · 预约与数字陷阱',
+      full: 'Your consultation is confirmed for Thursday at quarter past two in room fourteen.',
+      template: ['Your consultation is confirmed for ', ' at ', ' past two in room ', '.'],
+      answers: ['Thursday', 'quarter', 'fourteen'],
+      zh: '你的咨询已确认在周四两点十五分，14 号房间。',
+      note: '注意 quarter past two（2:15）以及 fourteen / forty 的重音区别：fourTEEN 重音在后。'
+    },
+    {
+      id: 'dic2',
+      level: 'L1',
+      title: '日常职场 · 站会同步进度',
+      full: 'Let us touch base tomorrow morning to align on the release schedule.',
+      template: ['Let us ', ' ', ' tomorrow morning to ', ' on the release schedule.'],
+      answers: ['touch', 'base', 'align'],
+      zh: '我们明天早上碰一下，对齐发布排期。',
+      note: 'touch base 和 align on 是外企站会最高频的两个词块；注意英音 schedule 读 /ˈʃedjuːl/，美音读 /ˈskedʒuːl/。'
+    },
+    {
+      id: 'dic3',
+      level: 'L2',
+      title: '连读与弱读 · 雅思听力高频日常句',
+      full: 'Could you send me a summary of the feedback before next Tuesday?',
+      template: ['Could you send me a ', ' of the ', ' before ', ' Tuesday?'],
+      answers: ['summary', 'feedback', 'next'],
+      zh: '你能在下周二前把反馈摘要发给我吗？',
+      note: '注意 of the 极轻弱读，以及 next Tuesday 里 next 尾音 /t/ 的失爆（听起来像 nex-Tuesday）。'
+    },
+    {
+      id: 'dic4',
+      level: 'L2',
+      title: '软件开发 · 定位性能瓶颈',
+      full: 'Profiling showed that database queries were the main bottleneck causing high latency.',
+      template: ['Profiling showed that database queries were the main ', ' causing high ', '.'],
+      answers: ['bottleneck', 'latency'],
+      zh: '性能分析表明数据库查询是导致高延迟的主要瓶颈。',
+      note: 'bottleneck 和 latency 是计算机面试、架构评审与雅思科技文章通用核心词。'
+    },
+    {
+      id: 'dic5',
+      level: 'L3',
+      title: '雅思听力 Part 4 · 学术讲座趋势描述',
+      full: 'Demand for renewable energy surged sharply while traditional coal usage declined steadily.',
+      template: ['Demand for renewable energy ', ' sharply while traditional coal usage ', ' steadily.'],
+      answers: ['surged', 'declined'],
+      zh: '可再生能源需求急剧飙升，而传统煤炭使用量稳步下降。',
+      note: '抓过去式词尾 -ed 的轻读，同时积累写作小作文黄金搭配 surged sharply / declined steadily。'
+    },
+    {
+      id: 'dic6',
+      level: 'L3',
+      title: 'AI 工程 · 精度与延迟权衡',
+      full: 'There is always a trade-off between model accuracy and inference latency in production.',
+      template: ['There is always a ', ' between model ', ' and ', ' latency in production.'],
+      answers: ['trade-off', 'accuracy', 'inference'],
+      zh: '在生产环境中，模型精度和推理延迟之间始终存在权衡。',
+      note: '注意 inference 重音在第一音节 /ˈɪnfərəns/，不要误读成 inFERence。'
+    }
+  ];
+
+  const SPOTLIGHTS = [
+    {
+      level: 'L1',
+      tag: '职场站会 · 基础高频表达',
+      en: "Let's touch base tomorrow morning to align on the next steps.",
+      ipa: '/lets tʌtʃ beɪs təˈmɒrəʊ ˈmɔːnɪŋ tuː əˈlaɪn ɒn ðə nekst steps/',
+      zh: '我们明天早上简单碰一下，对齐下一步安排。',
+      tip: '注意 touch base（简单碰头/同步进度）和 align on（在某事上达成一致），英音 tomorrow 里的 /ɒ/ 口型圆短。'
+    },
+    {
+      level: 'L2',
+      tag: '雅思口语 · 拖延思考救场句',
+      en: "That's an intriguing question. Off the top of my head, I'd say it comes down to efficiency.",
+      ipa: '/ðæts ən ɪnˈtriːɡɪŋ ˈkwestʃən | ɒf ðə tɒp əv maɪ hed/',
+      zh: '这是个很有意思的问题。凭第一反应来说，我觉得归根结底在于效率。',
+      tip: '自然地道、不冷场！连读重点：That\'s_an、top_of、comes_down_to。'
+    },
+    {
+      level: 'L2',
+      tag: '日常交流 · 礼貌表达不同意见',
+      en: "I see where you're coming from, though I'm slightly concerned about the timeline.",
+      ipa: '/aɪ siː weə jʊə ˈkʌmɪŋ frɒm | ðəʊ aɪm ˈslaɪtli kənˈsɜːnd/',
+      zh: '我理解你的出发点，不过我对时间节点稍微有点担心。',
+      tip: '比直接说 "I disagree" 礼貌得多，也是职场和雅思口语 Part 3 讨论题的加分句型。'
+    },
+    {
+      level: 'L3',
+      tag: 'AI 工程 & 雅思高分句',
+      en: "There is always a trade-off between model accuracy and inference latency in production.",
+      ipa: '/ðeər ɪz ˈɔːlweɪz ə ˈtreɪd ɒf bɪˈtwiːn ˈmɒdl ˈækjərəsi ænd ˈɪnfərəns ˈleɪtənsi/',
+      zh: '在生产环境中，模型精度和推理延迟之间永远存在权衡取舍。',
+      tip: '地道技术 + 雅思辩证句型！重读 trade-off / accuracy / latency，虚词 in production 轻快带过。'
+    },
+    {
+      level: 'L3',
+      tag: '雅思阅读/写作 · 高分同义替换',
+      en: "Remote work has dramatically reshaped how companies collaborate across time zones.",
+      ipa: '/rɪˈməʊt wɜːk hæz drəˈmætɪkli ˌriːˈʃeɪpt haʊ ˈkʌmpəniz kəˈlæbəreɪt/',
+      zh: '远程办公极大地重塑了企业跨时区协作的方式。',
+      tip: '用 dramatically reshaped 替换简单的 very much changed，直接提升写作与口语词汇分。'
+    }
+  ];
+
+  const SKILLS_BLUEPRINT = [
+    {
+      name: 'Listening 听力',
+      meta: '30 分钟 · 4 部分 · 40 题',
+      badge: '提分最快',
+      badgeClass: 'tint-success',
+      structure: 'Part 1 日常对话（租房/预约）→ Part 2 日常独白（导览/介绍）→ Part 3 学术/项目讨论 → Part 4 学术讲座。音频只放一遍！',
+      core: '考三大能力：① 同义替换识别（题干词和音频词常不同）；② 捕捉数字/拼写/单复数；③ 适应英音、澳音、美音及连读弱读。',
+      target65: '40 题答对 27–29 题为 6.5 分，30–32 题为 7.0 分。前两部分尽量拿满，容错率很高。'
+    },
+    {
+      name: 'Reading 阅读',
+      meta: '60 分钟 · 3 篇 · 40 题',
+      badge: '靠方法拉高总分',
+      badgeClass: 'tint-primary',
+      structure: 'A 类 3 篇长文（约 2500–2700 词）；G 类前两篇为生活/职场实用短文，第三篇为长文。题型含判断(T/F/NG)、填空、匹配、单选。',
+      core: '绝对不要逐字翻译全文！核心是「看题划定位词 → 快速扫读定位段落 → 精读考点句对比同义替换」。',
+      target65: 'A 类答对 27–29 题即 6.5 分，30–32 题即 7.0 分。六级底子通过同义替换训练最容易冲到 7.0+。'
+    },
+    {
+      name: 'Speaking 口语',
+      meta: '11–14 分钟 · 真人 1v1 对话',
+      badge: '最贴近日常职场',
+      badgeClass: 'tint-warning',
+      structure: 'Part 1 日常寒暄问答（4–5 分）→ Part 2 话题卡（1 分准备 + 2 分独白）→ Part 3 围绕话题深度讨论（4–5 分）。',
+      core: '四项各占 25%：流利度与连贯、词汇搭配、语法准确与多样、发音清晰度（重音与语调，不要求模仿纯正伦敦腔）。',
+      target65: '能自然聊下去、极少长时间卡壳、听得清楚、能用正确时态讲清楚过去/现在/假设，即可稳定 6.5+。'
+    },
+    {
+      name: 'Writing 写作',
+      meta: '60 分钟 · 2 篇作文',
+      badge: '重逻辑轻辞藻',
+      badgeClass: 'tint-error',
+      structure: 'Task 1（20 分钟，≥150 词，占 1/3）：A 类图表分析 / G 类实用书信。Task 2（40 分钟，≥250 词，占 2/3）：社会/职场议论文。',
+      core: '四项评分：回应题目（扣题与论证）、连贯衔接（段落逻辑）、词汇资源、语法多样性。堆砌生僻词反而容易扣分！',
+      target65: '结构清晰（4–5 段）、每段 PEEL 论证充分、句子准确自然，就能稳拿 6.0–6.5，不拖总分后腿。'
+    }
+  ];
+
+  const ROADMAP_PHASES = [
+    {
+      level: 'L1',
+      phase: '第 1 阶段 · 第 1–12 周（前 3 个月）',
+      title: '重启基础：纠音、恢复语感与高频核心词',
+      goal: '摆脱“四年前学过但张不开嘴、听不清连读”的状态，建立每天接触英文的习惯，不急着刷雅思真题。',
+      focus: '音标纠音 + 2500 核心高频词搭配 + BBC 6 Minute English 精听跟读',
+      milestones: [
+        { id: 'r1', text: '完成一次摸底定位（British Council 免费定级测试），记录起点水平' },
+        { id: 'r2', text: '过完「发音实验室」所有易错音与连读规则，能准确区分长短元音和 /θ/ /v/ /w/' },
+        { id: 'r3', text: '累计精听并跟读 30 期 BBC 6 Minute English（每期 6 分钟，逐句搞懂连读）' },
+        { id: 'r4', text: '掌握日常与职场最高频 500 个动词短语/搭配（如 follow up, figure out, catch up）' }
+      ]
+    },
+    {
+      level: 'L2',
+      phase: '第 2 阶段 · 第 13–26 周（第 4–6 个月）',
+      title: '听说与流利度突破：真正能日常/职场沟通',
+      goal: '达到日常英文播客听懂 70%+、面对常见话题能连续讲满 2 分钟不冷场，写作语法错误大幅减少。',
+      focus: '真实语境输入（YouGlish/播客）+ 每日 10 分钟口语录音 + 长难句与基础写作',
+      milestones: [
+        { id: 'r5', text: '完成 30 次口语 2 分钟录音自检（覆盖工作、习惯、城市、科技、旅行等日常话题）' },
+        { id: 'r6', text: '精读 25 篇英文外刊/科普短文（如 The Guardian / BBC Worklife），整理句型本' },
+        { id: 'r7', text: '系统梳理英语核心语法盲区（时态一致性、定语从句、虚拟语气、被动语态）' },
+        { id: 'r8', text: '尝试用英文写每周工作/生活周记 12 篇，并用 AI 按“自然地道度”润色复盘' }
+      ]
+    },
+    {
+      level: 'L2',
+      phase: '第 3 阶段 · 第 27–42 周（第 7–10 个月）',
+      title: '雅思专项系统训练：拆解 4 科题型与同义替换',
+      goal: '正式进入《剑桥雅思真题 14–18》分科突破，把英语能力高效转化为雅思分数。',
+      focus: '真题分科精练 + 同义替换本 + 当季口语母题 + 大小作文结构打磨',
+      milestones: [
+        { id: 'r9', text: '刷完 20 套剑雅听力真题，整理专属「同义替换 + 拼写易错词」清单，正确率稳在 28+/40' },
+        { id: 'r10', text: '刷完 20 套剑雅阅读真题，熟练掌握定位法与 T/F/NG 逻辑，正确率稳在 28+/40' },
+        { id: 'r11', text: '用「母题串联法」准备 12 个个人真实故事，覆盖当季口语 Part 2 80% 话题' },
+        { id: 'r12', text: '精写 10 篇 Task 1 + 15 篇 Task 2（每篇批改并重写第二稿，形成个人逻辑模板）' }
+      ]
+    },
+    {
+      level: 'L3',
+      phase: '第 4 阶段 · 第 43–52 周（最后 2.5 个月）',
+      title: '全真机考模考、查漏补缺与上考场',
+      goal: '适应全套机考节奏与时间压力，稳定发挥出 6.5–7.0 真实实力。',
+      focus: '剑 18–19 整套限时模考 + 弱项补短板 + 考前全真口语模拟',
+      milestones: [
+        { id: 'r13', text: '按考场时间（上午 9 点）完整机考模考 6 套剑 18–19，训练 2.5 小时专注力' },
+        { id: 'r14', text: '针对模考失分最多的 1–2 种题型（如听力多选/阅读配对）做专项纠偏' },
+        { id: 'r15', text: '完成至少 3 次完整 14 分钟全真口语模拟（含 Part 3 临场追问抗压）' },
+        { id: 'r16', text: '报名正式雅思考试并顺利出分，把学习台继续用于日常职场英语精进！' }
+      ]
+    }
+  ];
+
+  const PRONUNCIATION_ITEMS = [
+    // TRAPS
+    {
+      cat: 'traps',
+      title: '咬舌音 /θ/ vs /s/（最典型中式口音痛点）',
+      pair: 'think /θɪŋk/  vs  sink /sɪŋk/',
+      tip: '发 /θ/ 时舌尖一定要轻轻伸到上下门牙之间吹气！不要读成 "sink" 或 "fink"。同理：three vs tree, thank vs sank。',
+      words: ['think', 'sink', 'three', 'through', 'month'],
+      sentence: 'I think we need three months to thoroughly review this theory.',
+      zh: '我觉得我们需要三个月来彻底复盘这个理论。'
+    },
+    {
+      cat: 'traps',
+      title: '梅花音 /æ/ vs /e/（嘴巴张开度）',
+      pair: 'bad /bæd/  vs  bed /bed/',
+      tip: '发 /æ/ 时下巴明显向下拉大（嘴角微向两侧咧），不要含糊成 /e/。常见混淆：man/men, salary/celery, plan/plain。',
+      words: ['bad', 'bed', 'man', 'men', 'salary'],
+      sentence: 'The manager had a practical plan to expand the annual budget.',
+      zh: '经理有一个切实可行的计划来扩大年度预算。'
+    },
+    {
+      cat: 'traps',
+      title: '长短元音 /iː/ vs /ɪ/（不止是长短，口型更松）',
+      pair: 'sheep /ʃiːp/  vs  ship /ʃɪp/',
+      tip: '短音 /ɪ/ 不是把“衣”读短，而是嘴唇放松、舌位略低偏后，接近“衣”和“诶”之间。必练：leave/live, sheet/shit, beach/bitch！',
+      words: ['leave', 'live', 'sheep', 'ship', 'peak', 'pick'],
+      sentence: 'Did you leave the live meeting early to pick up the feedback sheet?',
+      zh: '你提前离开线上会议去拿反馈表了吗？'
+    },
+    {
+      cat: 'traps',
+      title: '唇齿音 /v/ vs /w/（上牙轻咬下唇）',
+      pair: 'very /ˈveri/  vs  wary /ˈweəri/',
+      tip: '中国学习者常把 /v/ 读成 /w/（如把 very 读成 wery）。发 /v/ 时上门牙轻轻触碰下嘴唇振动声带；发 /w/ 时双唇收圆。',
+      words: ['very', 'wary', 'video', 'window', 'version'],
+      sentence: 'We reviewed every version of the video workflow very carefully.',
+      zh: '我们非常仔细地审核了视频工作流的每一个版本。'
+    },
+    {
+      cat: 'traps',
+      title: '英音 vs 美音核心差异（r 卷舌与 /ɒ/ vs /ɑː/）',
+      pair: 'water · car · schedule · better',
+      tip: '雅思听力 60% 以上是英音/澳音：词尾和辅音前的 r 通常不卷舌（car /kɑː/，water /ˈwɔːtə/）。切右上角「英音/美音/澳音」听对比！',
+      words: ['water', 'better', 'schedule', 'opportunity', 'quarter'],
+      sentence: 'Our schedule for the next quarter offers a much better opportunity.',
+      zh: '我们下季度的日程安排提供了好得多的机会。'
+    },
+    {
+      cat: 'traps',
+      title: '词尾鼻音 /n/ vs /ŋ/ 与词尾清晰收音',
+      pair: 'thin /θɪn/  vs  thing /θɪŋ/',
+      tip: '避免吞掉词尾辅音，也不要在词尾乱加多余元音（如把 work 读成 work-e）。/n/ 舌尖抵上齿龈，/ŋ/ 舌根抬起。',
+      words: ['thin', 'thing', 'win', 'wing', 'client'],
+      sentence: 'The main thing is to keep the client informed about every milestone.',
+      zh: '最关键的是让客户随时了解每一个里程碑。'
+    },
+
+    // CONNECTED SPEECH
+    {
+      cat: 'connected',
+      title: '辅音 + 元音连读（Listening 听不懂的头号元凶）',
+      pair: 'check_it_out · work_on_a_project',
+      tip: '前词以辅音结尾、后词以元音开头时，像拼成一个词那样连读：not at all → no-ta-tall，an hour ago → a-nou-ra-go。',
+      words: ['not at all', 'check it out', 'an hour ago', 'far away'],
+      sentence: 'I worked on an urgent issue about an hour ago, not at all easy.',
+      zh: '大约一小时前我处理了一个紧急问题，一点也不轻松。'
+    },
+    {
+      cat: 'connected',
+      title: '功能词弱读（Weak Forms：to / for / of / can）',
+      pair: 'for you /fə juː/ · cup of tea /kʌp əv tiː/',
+      tip: '介词、冠词、助动词在句中非强调时全部弱化成央元音 /ə/。雅思听力里 "I can do it" 的 can 读极轻 /kən/，而 can\'t 重读清楚！',
+      words: ['a cup of coffee', 'wait for a moment', 'I can handle it'],
+      sentence: 'I can send you a summary of the data for your reference tomorrow.',
+      zh: '我明天可以把数据摘要发给你供参考。'
+    },
+    {
+      cat: 'connected',
+      title: '失去爆破（t/d/p/b/k/g 遇到辅音只做口型不爆破）',
+      pair: 'nex(t) week · goo(d) job · sit_down',
+      tip: '爆破音后紧跟另一个辅音时，舌位停顿半拍但不吐气。比如 "next week" 听起来像 "nex-week"，千万别等听到清脆的 t 才反应过来！',
+      words: ['next week', 'good point', 'feedback session', 'most people'],
+      sentence: 'That is a good point; let us revisit the feedback next Tuesday.',
+      zh: '这个观点很好，我们下周二再重新讨论这份反馈。'
+    },
+    {
+      cat: 'connected',
+      title: '美音闪音 Flap T（t/d 在两个元音间听起来像轻 d）',
+      pair: 'water · better · data · get_it',
+      tip: '切到「美音」听：better 听起来接近 bedder，get it 像 geddit。了解这个规律后，看美剧和开美企会议瞬间顺耳很多。',
+      words: ['better', 'water', 'matter', 'get it done', 'at a later date'],
+      sentence: 'Does it really matter if we get it done at a later date?',
+      zh: '如果我们晚些时候完成，真的有很大关系吗？'
+    },
+
+    // STRESS & INTONATION
+    {
+      cat: 'stress',
+      title: '名词前重 vs 动词后重（重音错 = 考官听不懂）',
+      pair: 'REcord (n.) vs reCORD (v.) · PREsent vs preSENT',
+      tip: '英语重音决定词义！很多双音节词：作名词重音在前（PROject, INcrease, PROgress），作动词重音在后（proJECT, inCREASE, proGRESS）。',
+      words: ['record', 'present', 'increase', 'project', 'progress'],
+      sentence: 'We hope to record a steady increase in progress as we present the project.',
+      zh: '我们希望在展示项目时记录下稳步的进展增长。'
+    },
+    {
+      cat: 'stress',
+      title: '句子重音：实词重读，虚词轻读（打造英语节奏感）',
+      pair: 'WE need to FINISH the REPORT by FRIDAY.',
+      tip: '不要每个词平均用力（像机器人）。把音量和音高集中在名词、实义动词、形容词、否定词上，其余词轻快滑过，口语发音分立涨 0.5–1 分。',
+      words: ['actually', 'definitely', 'honestly', 'significantly'],
+      sentence: 'Honestly, focusing on rhythm makes your English sound much more natural.',
+      zh: '说实话，关注节奏会让你的英语听起来自然得多。'
+    },
+    {
+      cat: 'stress',
+      title: '意群停顿（Chunking）：按语义短语换气',
+      pair: 'In my experience, / learning a language / takes daily consistency.',
+      tip: '口语卡顿是因为“一个词一个词往外蹦”。学会把短语打包输出（In my experience / when it comes to / as a result），流利度立刻脱胎换骨。',
+      words: ['In my experience', 'When it comes to', 'On the other hand'],
+      sentence: 'When it comes to speaking fluently, thinking in chunks is far more effective than memorizing isolated words.',
+      zh: '说到流利表达，按词块思考比背单个孤立单词有效得多。'
+    },
+    {
+      cat: 'stress',
+      title: '语调传达态度（升调表未完/礼貌，降调表肯定）',
+      pair: 'Could you help me with this? ↗  |  Sure, no problem. ↘',
+      tip: '列举清单时前面几项微升调、最后一项降调；职场求助用微升调显得礼貌不生硬；陈述观点结尾用降调显得自信笃定。',
+      words: ['First of all', 'Second', 'And finally'],
+      sentence: 'To improve quickly, you need clear goals, regular practice, and honest feedback.',
+      zh: '想要快速提升，你需要清晰的目标、规律的练习和真诚的反馈。'
+    }
+  ];
+
+  const PARAPHRASE_CARDS = [
+    { id: 'v1', level: 'L2', topic: 'work', base: 'important（重要的）', upgrades: ['crucial /ˈkruːʃl/', 'essential', 'vital', 'play a pivotal role in'], zh: '至关重要的、起核心作用的', example: 'Clear communication plays a pivotal role in remote engineering teams.' },
+    { id: 'v2', level: 'L1', topic: 'work', base: 'solve a problem（解决问题）', upgrades: ['address an issue', 'tackle a challenge', 'resolve a bottleneck'], zh: '处理问题、攻克挑战、解决瓶颈', example: 'We held a quick workshop to tackle the performance bottleneck.' },
+    { id: 'v3', level: 'L2', topic: 'work', base: 'improve efficiency（提高效率）', upgrades: ['streamline the workflow', 'boost productivity', 'optimize the process'], zh: '精简流程、提升生产力、优化流程', example: 'Automating routine checks significantly streamlined our daily workflow.' },
+    { id: 'v4', level: 'L1', topic: 'work', base: 'busy / lots of work（很忙）', upgrades: ['have a lot on my plate', 'swamped with deadlines', 'heavy workload'], zh: '手头事很多、被截止日期淹没', example: 'I have a lot on my plate this week, so let us schedule it for Monday.' },
+    { id: 'v5', level: 'L2', topic: 'work', base: 'work together（合作）', upgrades: ['collaborate closely with', 'join forces', 'cross-functional coordination'], zh: '紧密协作、跨职能配合', example: 'Our product and design teams collaborate closely on every release.' },
+
+    { id: 'v6', level: 'L1', topic: 'daily', base: 'like / enjoy（喜欢）', upgrades: ['be keen on', 'be fond of', 'have a passion for', 'find it rewarding'], zh: '热衷于、觉得很有成就感', example: 'I am really keen on cooking at home because I find it relaxing and rewarding.' },
+    { id: 'v7', level: 'L1', topic: 'daily', base: 'very tired（非常累）', upgrades: ['completely exhausted', 'worn out', 'mentally drained'], zh: '筋疲力尽、心力交瘁', example: 'After three back-to-back meetings, I felt completely drained.' },
+    { id: 'v8', level: 'L1', topic: 'daily', base: 'often / usually（经常）', upgrades: ['on a regular basis', 'tend to', 'more often than not'], zh: '定期地、倾向于、十有八九', example: 'More often than not, I go for a brisk walk right after dinner.' },
+    { id: 'v9', level: 'L2', topic: 'daily', base: 'I think（我觉得）', upgrades: ['from my perspective', 'as far as I am concerned', 'I am inclined to believe'], zh: '从我的角度看、我倾向于认为', example: 'From my perspective, living near a park greatly improves quality of life.' },
+    { id: 'v10', level: 'L1', topic: 'daily', base: 'relax（放松）', upgrades: ['unwind after work', 'recharge my batteries', 'take my mind off things'], zh: '下班放松、充电、转移注意力', example: 'Listening to podcasts helps me unwind and recharge my batteries.' },
+
+    { id: 'v11', level: 'L2', topic: 'trend', base: 'increase fast（快速增长）', upgrades: ['surge sharply', 'rise dramatically', 'witness a rapid climb'], zh: '急剧飙升、大幅上升', example: 'Demand for electric vehicles surged sharply between 2020 and 2025.' },
+    { id: 'v12', level: 'L2', topic: 'trend', base: 'decrease（下降）', upgrades: ['decline steadily', 'drop noticeably', 'plummet（暴跌）'], zh: '稳步下降、显著下滑', example: 'Print newspaper circulation has declined steadily over the past decade.' },
+    { id: 'v13', level: 'L3', topic: 'trend', base: 'stay the same（保持不变）', upgrades: ['remain relatively stable', 'level off', 'plateau'], zh: '保持相对稳定、趋于平稳', example: 'After initial growth, user retention leveled off at around 65 percent.' },
+    { id: 'v14', level: 'L3', topic: 'trend', base: 'big difference（很大差距）', upgrades: ['a stark contrast', 'a substantial gap', 'vary considerably'], zh: '鲜明对比、显著差距、差异很大', example: 'There is a stark contrast between urban and rural public transit coverage.' },
+
+    { id: 'v15', level: 'L2', topic: 'society', base: 'cause / lead to（导致）', upgrades: ['give rise to', 'contribute to', 'trigger', 'result in'], zh: '引发、促成、导致', example: 'Prolonged screen time can contribute to sleep disruption and eye strain.' },
+    { id: 'v16', level: 'L2', topic: 'society', base: 'good & bad sides（利弊）', upgrades: ['pros and cons', 'a double-edged sword', 'benefits outweigh the drawbacks'], zh: '双刃剑、利大于弊', example: 'Artificial intelligence is a double-edged sword, though its benefits outweigh the drawbacks.' },
+    { id: 'v17', level: 'L2', topic: 'society', base: 'many people（很多人）', upgrades: ['a growing number of individuals', 'the vast majority of', 'widespread'], zh: '越来越多的人、绝大多数、普遍的', example: 'A growing number of professionals are choosing hybrid work models.' },
+    { id: 'v18', level: 'L3', topic: 'society', base: 'use / depend on（依赖）', upgrades: ['rely heavily on', 'be indispensable to', 'utilize'], zh: '高度依赖、不可或缺、利用', example: 'Modern supply chains rely heavily on real-time data analytics.' },
+
+    { id: 'v19', level: 'L2', topic: 'tech_ai', base: 'balance pros & cons（权衡利弊）', upgrades: ['trade-off /ˈtreɪd ɒf/', 'strike a balance', 'compromise'], zh: '权衡取舍（架构设计 & 雅思讨论高频）', example: 'There is always a trade-off between model accuracy and inference latency.' },
+    { id: 'v20', level: 'L3', topic: 'tech_ai', base: 'handle more users（扩展性强）', upgrades: ['scalable /ˈskeɪləbl/', 'scalability', 'handle high concurrency'], zh: '可扩展的、高并发承压能力', example: 'We redesigned the caching layer to make the service horizontally scalable.' },
+    { id: 'v21', level: 'L2', topic: 'tech_ai', base: 'slow / lag（慢、卡顿）', upgrades: ['high latency /ˈleɪtənsi/', 'performance bottleneck', 'throughput'], zh: '高延迟、性能瓶颈、吞吐量', example: 'Profiling showed that database queries were the main bottleneck causing high latency.' },
+    { id: 'v22', level: 'L1', topic: 'tech_ai', base: 'release / stop using（上线、下线）', upgrades: ['roll out', 'deploy to production', 'deprecate /ˈdeprəkeɪt/'], zh: '灰度发布、部署到生产环境、废弃旧接口', example: 'We plan to roll out the new API gradually and deprecate the legacy endpoint next quarter.' },
+    { id: 'v23', level: 'L1', topic: 'tech_ai', base: 'find the bug reason（定位原因）', upgrades: ['root cause', 'edge case', 'reproduce the issue'], zh: '根因、边界情况、复现问题', example: 'Once we reproduced the edge case locally, pinpointing the root cause took ten minutes.' },
+    { id: 'v24', level: 'L3', topic: 'tech_ai', base: 'AI makes up facts（AI 瞎编）', upgrades: ['hallucination /həˌluːsɪˈneɪʃn/', 'ground in retrieved facts', 'mitigate bias'], zh: '大模型幻觉、基于检索事实锚定、降低偏差', example: 'Retrieval-augmented generation helps reduce hallucination by grounding answers in verified documents.' },
+    { id: 'v25', level: 'L3', topic: 'tech_ai', base: 'train & test a model（训练评测模型）', upgrades: ['fine-tune', 'inference /ˈɪnfərəns/', 'benchmark against'], zh: '微调模型、模型推理、对标基准测试', example: 'Before fine-tuning a smaller model, we should benchmark the baseline prompt on real user queries.' },
+    { id: 'v26', level: 'L2', topic: 'tech_ai', base: 'messy old code（历史遗留烂代码）', upgrades: ['technical debt', 'refactor /ˌriːˈfæktə/', 'maintainable'], zh: '技术债、重构代码、可维护的', example: 'Setting aside time each sprint to refactor core modules keeps technical debt under control.' }
+  ];
+
+  const SPEAKING_TOPICS = [
+    {
+      level: 'L1',
+      part: 'Part 1 · 日常与工作',
+      q: 'What do you do for a living, and do you enjoy your job?',
+      band55: 'I am a software engineer. My job is very busy, sometimes I feel tired, but I like it because the salary is good and my colleagues are nice.',
+      band70: 'I work as a software engineer focusing on backend systems. To be honest, the workload can get quite intense around release dates, but I genuinely find it rewarding—especially when we crack a tricky technical problem together as a team.',
+      takeaways: ['work as + 职业 + focusing on...', 'To be honest 引出真实转折', 'find it rewarding（很有成就感）替换 simple "like it"', 'crack a tricky problem（攻克棘手问题）']
+    },
+    {
+      level: 'L2',
+      part: 'Part 2 · 万能母题（人物/工作/学习）',
+      q: 'Describe a skill you want to learn or improve in the near future. (What it is / Why / How you plan to learn it / How it will help you)',
+      band55: 'I want to learn English well. Because English is very important for my work. I plan to remember words every day and watch movies. It will help me talk with foreigners.',
+      band70: 'One skill I am determined to master over the next year is fluent spoken English. Although I passed CET-6 years ago, my speaking got quite rusty since I rarely used it at work. To change that, I built a daily 50-minute routine combining BBC shadowing and recording my own answers. Ultimately, I want to communicate effortlessly in international meetings and travel without any language barrier.',
+      takeaways: ['先讲背景（got quite rusty 变生疏了）制造故事感', '具体细节（50-minute routine / shadowing）最能撑满 2 分钟', 'effortlessly / language barrier 自然收尾']
+    },
+    {
+      level: 'L2',
+      part: 'Part 2 · 科技与工具母题（计算机行业高分卡）',
+      q: 'Describe a piece of software or AI tool you often use in your work or study. (What it is / How you use it / What pros and cons it has / Why it is helpful)',
+      band55: 'I often use AI coding tools at work. It can write code very fast and fix bugs. Sometimes it makes mistakes, so I need to check it. It saves me a lot of time.',
+      band70: 'An AI tool that has genuinely transformed my daily workflow is an AI coding assistant. I mainly rely on it to draft boilerplate code, explain unfamiliar legacy modules, and brainstorm edge cases during code reviews. Of course, there is a clear trade-off—it occasionally hallucinates outdated APIs, so human verification remains crucial. Still, it frees me up to focus on higher-level architecture and system design.',
+      takeaways: ['draft boilerplate code（生成样板代码）地道精准', 'there is a clear trade-off 自然引出利弊辩证', 'frees me up to focus on...（解放精力去专注……）口语写作通用高分句']
+    },
+    {
+      level: 'L3',
+      part: 'Part 3 · 职场与科技深度讨论',
+      q: 'Do you think artificial intelligence will replace most human jobs in the future?',
+      band55: 'I think AI is very strong now. Many people will lose jobs. But some jobs need humans, like teachers and doctors. So we must learn new things.',
+      band70: 'I would say it is more likely to reshape jobs rather than wipe them out entirely. Routine, repetitive tasks are definitely being automated at a rapid pace. However, roles that require empathy, complex judgment, and cross-team communication are much harder to replace. That is why continuous learning has become essential for every professional.',
+      takeaways: ['Part 3 黄金框架：给出平衡立场 → 举 A 面例子 → 转折 B 面 → 升华结论', 'reshape rather than wipe out（重塑而非彻底取代）', 'empathy / complex judgment 精准职场词']
+    }
+  ];
+
+  const WRITING_EXPRESSIONS = [
+    {
+      level: 'L1',
+      label: 'G 类书信 / 职场邮件 · 礼貌提出诉求',
+      en: 'I am writing to bring to your attention an issue regarding our recent order, and I would appreciate it if we could resolve this promptly.',
+      zh: '写信是想提请您关注近期订单的一个问题，如能及时解决我将非常感激。'
+    },
+    {
+      level: 'L2',
+      label: 'A 类图表 · 总述趋势（Overview 必写）',
+      en: 'Overall, it is clear that online sales experienced a dramatic upward trend, whereas traditional retail saw a gradual decline.',
+      zh: '总体而言，线上销售呈大幅上升趋势，而传统零售则逐步下滑。'
+    },
+    {
+      level: 'L2',
+      label: 'A 类图表 · 精确对比占比',
+      en: 'Technology accounted for nearly a third of total expenditure, roughly double the figure for marketing.',
+      zh: '技术支出占总支出的近三分之一，大约是市场营销的两倍。'
+    },
+    {
+      level: 'L3',
+      label: '大作文 · 客观引出双面观点',
+      en: 'While some argue that strict regulations stifle innovation, others contend that they are necessary to safeguard public interest.',
+      zh: '尽管有人认为严格监管会抑制创新，但另一些人主张这对维护公共利益十分必要。'
+    },
+    {
+      level: 'L3',
+      label: '大作文 · 强有力结尾段',
+      en: 'In conclusion, although transitioning to renewable energy involves considerable upfront costs, the long-term environmental and economic gains clearly justify the investment.',
+      zh: '总之，尽管向可再生能源转型前期成本高昂，但长期的环境与经济收益显然证明这项投入是值得的。'
+    }
+  ];
+
+  const PUBLIC_RESOURCES = [
+    {
+      id: 'bc-learn',
+      level: 'L1',
+      name: 'British Council LearnEnglish',
+      cat: 'official',
+      stage: '第 1–12 个月 · 全阶段分级',
+      url: 'https://learnenglish.britishcouncil.org/',
+      desc: '雅思主办方之一英国文化教育协会官方免费平台，含免费英文水平定级测试、分级别听力/阅读与商务英语课程。',
+      howto: '第一步先做网站的 Free Online English Test 定级（B1/B2），之后每天选 1 篇 B1–B2 音频做精听。'
+    },
+    {
+      id: 'ielts-official',
+      level: 'L2',
+      name: 'IELTS Official Sample Tests',
+      cat: 'official',
+      stage: '第 6–12 个月',
+      url: 'https://ielts.org/take-a-test/preparation-resources/sample-test-questions',
+      desc: '雅思官方网站提供的 A 类 / G 类听说读写全科免费样题与机考界面熟悉资料。',
+      howto: '前期扫盲看一遍四科题型长什么样；考前 2 个月用官方机考模拟熟悉高亮、记笔记和打字界面。'
+    },
+    {
+      id: 'bbc-6min',
+      level: 'L1',
+      name: 'BBC Learning English (6 Minute English)',
+      cat: 'listening',
+      stage: '第 1–8 个月（强烈推荐）',
+      url: 'https://www.bbc.co.uk/learningenglish/english/features/6-minute-english',
+      desc: '每周更新 6 分钟英音双人讨论节目，自带完整文本与 6 个核心词汇讲解，话题和雅思高度重合！',
+      howto: '每周精听 3 期：盲听 1 遍 → 对照原文画连读与搭配 → 选其中 1 分钟做影子跟读 3 遍。'
+    },
+    {
+      id: 'bbc-work',
+      level: 'L1',
+      name: 'BBC English at Work',
+      cat: 'listening',
+      stage: '第 1–6 个月（职场刚需）',
+      url: 'https://www.bbc.co.uk/learningenglish/english/features/english-at-work',
+      desc: '情景剧形式的职场英语系列，覆盖开会、汇报、提需求、道歉、请假等高频实用场景。',
+      howto: '每天通勤或午休看 1 集（3 分钟），把剧中职场地道句摘进笔记本直接套用在日常工作中。'
+    },
+    {
+      id: 'youglish',
+      level: 'L2',
+      name: 'YouGlish（真实视频发音引擎）',
+      cat: 'pronunciation',
+      stage: '全阶段必备',
+      url: 'https://youglish.com/',
+      desc: '输入任意单词或短语，直接定位母语者在真实 YouTube 演讲/访谈视频中的发音片段，支持筛选 UK / US / AUS！',
+      howto: '遇到不会读或不知怎么用的搭配（如 "touch base"），立刻搜 5 个真实视频片段模仿语调。'
+    },
+    {
+      id: 'cambridge-dict',
+      level: 'L1',
+      name: 'Cambridge Dictionary（剑桥词典）',
+      cat: 'pronunciation',
+      stage: '全阶段必备',
+      url: 'https://dictionary.cambridge.org/',
+      desc: '最适合雅思的权威免费英英/英汉双解词典，同时提供英音/美音真人朗读、CEFR 难度标签（B2/C1）和地道搭配。',
+      howto: '查词不要只看中文意思，重点看英文释义、B2/C1 标签和下面加粗的固定搭配（Collocations）。'
+    },
+    {
+      id: 'bbc-pron',
+      level: 'L1',
+      name: 'BBC Pronunciation Tips（英音音标课）',
+      cat: 'pronunciation',
+      stage: '第 1–3 个月',
+      url: 'https://www.bbc.co.uk/learningenglish/english/features/pronunciation',
+      desc: 'Tim\'s Pronunciation Workshop 免费短视频，专门讲母语者真实的连读、同化、弱读和吞音现象。',
+      howto: '每周看 3 个 2 分钟短视频，配合本平台「发音实验室」录音纠音，听力辨音提升极快。'
+    },
+    {
+      id: 'ielts-liz',
+      level: 'L2',
+      name: 'IELTS Liz（免费备考百科）',
+      cat: 'reading_writing',
+      stage: '第 6–12 个月',
+      url: 'https://ieltsliz.com/',
+      desc: '前雅思考官维护的免费备考网站，对听说读写每一种题型技巧、写作范文与评分误区讲得非常透彻。',
+      howto: '刷剑雅真题遇到特定题型卡壳（如阅读 T/F/NG 或小作文流程图）时，直接查她的对应免费专题。'
+    },
+    {
+      id: 'ielts-advantage',
+      level: 'L3',
+      name: 'IELTS Advantage（逻辑与写作思路）',
+      cat: 'reading_writing',
+      stage: '第 7–12 个月',
+      url: 'https://www.ieltsadvantage.com/',
+      desc: '专注雅思 7+ 的免费文章库，尤其擅长纠正中国考生“背模板、堆砌生僻词”的写作和口语误区。',
+      howto: '重点读 Task 2 审题与段落结构指南，结合本平台 PEEL 结构重写自己的作文。'
+    },
+    {
+      id: 'guardian',
+      level: 'L3',
+      name: 'The Guardian（免费高质量外刊）',
+      cat: 'reading_writing',
+      stage: '第 4–12 个月',
+      url: 'https://www.theguardian.com/',
+      desc: '完全免费开放的英国主流媒体，文章风格、词汇难度和观点论证深度与雅思 A 类阅读及大作文高度接近。',
+      howto: '每周挑 2 篇 Technology / Environment / Work 专栏短文，限时 10 分钟速读抓段落主旨。'
+    },
+    {
+      id: 'elllo',
+      level: 'L2',
+      name: 'ELLLO（多国口音真实对话库）',
+      cat: 'speaking',
+      stage: '第 2–8 个月',
+      url: 'https://www.elllo.org/',
+      desc: '收录 3000+ 免费真实自然对话音频（涵盖英、美、澳、加、新西兰等口音），自带完整字幕、词汇和测验。',
+      howto: '每周挑 2 段澳音/英音日常对话，既能适应雅思多口音，又能直接模仿 Part 1/3 自然口语表达。'
+    },
+    {
+      id: 'ted-talks',
+      level: 'L2',
+      name: 'TED Talks（演讲与观点语料）',
+      cat: 'speaking',
+      stage: '第 5–12 个月',
+      url: 'https://www.ted.com/talks',
+      desc: '高质量演讲平台，提供交互式英文字幕，点击任意一句即可跳转回放，非常适合积累口语 Part 3 和写作论点。',
+      howto: '选 6–10 分钟的短演讲，只开英文字幕看，摘录 3 个精彩观点表达，用自己的话 1 分钟复述。'
+    },
+    {
+      id: 'anthropic-eng',
+      level: 'L3',
+      name: 'Anthropic / DeepMind 工程与研究博客',
+      cat: 'tech_ai',
+      stage: '第 6–12 个月（精读 + 专业同步）',
+      url: 'https://www.anthropic.com/engineering',
+      desc: '一线 AI 工程师写的真实架构与 Agent 实践长文，行文严谨清晰，极度接近雅思 A 类科技说明文风格。',
+      howto: '每周精读 1 篇，边学前沿 AI 工程边摘录高分连接词、因果论证句和术语搭配，一举两得。'
+    },
+    {
+      id: 'se-daily',
+      level: 'L2',
+      name: 'Software Engineering Daily（工程播客）',
+      cat: 'tech_ai',
+      stage: '第 5–12 个月（职场听力）',
+      url: 'https://softwareengineeringdaily.com/',
+      desc: '专注分布式系统、云原生、AI 工程的深度英文访谈播客，覆盖真实技术会议中的问答与架构讨论方式。',
+      howto: '通勤泛听适应技术对话语速，每周挑 5 分钟精听，学习母语工程师如何自然解释复杂架构。'
+    },
+    {
+      id: 'mit-ocw',
+      level: 'L3',
+      name: 'MIT OpenCourseWare（计算机公开课）',
+      cat: 'tech_ai',
+      stage: '第 6–12 个月（专攻听力 Part 4）',
+      url: 'https://ocw.mit.edu/search/?d=Electrical%20Engineering%20and%20Computer%20Science',
+      desc: '麻省理工免费开放课程与完整英文字幕，完美模拟雅思听力 Part 4 学术讲座节奏与信号词逻辑。',
+      howto: '挑熟悉领域的入门课（算法/机器学习）关中文字幕听 10 分钟，重点抓教授的转折与总结信号词。'
+    },
+    {
+      id: 'ecdict-github',
+      level: 'L2',
+      name: 'ECDICT & Oxford 3000 开源词库',
+      cat: 'tech_ai',
+      stage: '自建词库 / 网站扩展源',
+      url: 'https://github.com/skywind3000/ECDICT',
+      desc: 'GitHub 开源免费英汉词典数据库（含音标、柯林斯星级、牛津核心词标记），搭配 Free Dictionary API 可零成本扩展本网站。',
+      howto: '若后续将本平台部署成独立个人站点，可直接导入它的 CSV/SQLite 数据自动生成单词卡与音标。'
+    }
+  ];
+
+  // ==================== SPEECH SYNTHESIS ENGINE ====================
+  let availableVoices = [];
+  let isLooping = false;
+  let lastSpokenText = '';
+  const toastEl = document.getElementById('audio-toast');
+  const toastTextEl = document.getElementById('audio-toast-text');
+  const voiceStatusEl = document.getElementById('voice-status-badge');
+  const voiceSelectEl = document.getElementById('tts-voice-select');
+
+  function getVoicesForAccent(accent) {
+    const prefix = accent.toLowerCase();
+    const exact = availableVoices.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(prefix));
+    if (exact.length > 0) return exact;
+    return availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  }
+
+  function populateVoiceSelect() {
+    if (!('speechSynthesis' in window)) {
+      voiceStatusEl.textContent = '当前环境不支持内置语音，请使用 YouGlish / 剑桥词典链接';
+      return;
+    }
+    availableVoices = window.speechSynthesis.getVoices() || [];
+    const matching = getVoicesForAccent(state.accent);
+    voiceSelectEl.innerHTML = '';
+
+    if (matching.length === 0) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = '使用系统默认英语引擎';
+      voiceSelectEl.appendChild(opt);
+      voiceStatusEl.textContent = `引擎就绪（将按 ${state.accent} 语言标签朗读）`;
+      return;
+    }
+
+    matching.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = v.name;
+      opt.textContent = `${v.name} (${v.lang})`;
+      if (idx === 0) opt.selected = true;
+      voiceSelectEl.appendChild(opt);
+    });
+
+    const accentNames = { 'en-GB': '英式', 'en-US': '美式', 'en-AU': '澳式' };
+    voiceStatusEl.textContent = `已就绪 · 找到 ${matching.length} 个${accentNames[state.accent] || ''}英语声音`;
+  }
+
+  if ('speechSynthesis' in window) {
+    populateVoiceSelect();
+    window.speechSynthesis.onvoiceschanged = populateVoiceSelect;
+  } else {
+    populateVoiceSelect();
+  }
+
+  let guidedShadowToken = 0;
+  let guidedShadowTimer = null;
+
+  function stopSpeech() {
+    guidedShadowToken++;
+    clearTimeout(guidedShadowTimer);
+    const gs = document.getElementById('guided-shadow-status');
+    if (gs) gs.classList.add('hidden');
+    isLooping = false;
+    updateLoopButton();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    toastEl.classList.add('hidden');
+  }
+
+  function speakText(text, forceNoLoop = false, rateOverride = null, onDone = null) {
+    const cleaned = (text || '').trim();
+    if (!cleaned) return;
+    lastSpokenText = cleaned;
+
+    if (!('speechSynthesis' in window)) {
+      alert('当前浏览器暂不支持 Web Speech 朗读，你可以直接点击 YouGlish 或剑桥词典听真人发音。');
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(cleaned);
+    utter.lang = state.accent;
+    utter.rate = rateOverride !== null ? rateOverride : state.rate;
+
+    const selectedName = voiceSelectEl.value;
+    const chosenVoice = availableVoices.find(v => v.name === selectedName) || getVoicesForAccent(state.accent)[0];
+    if (chosenVoice) utter.voice = chosenVoice;
+
+    toastTextEl.textContent = cleaned;
+    toastEl.classList.remove('hidden');
+
+    utter.onend = () => {
+      if (typeof onDone === 'function') {
+        onDone();
+        return;
+      }
+      if (isLooping && !forceNoLoop && lastSpokenText === cleaned) {
+        setTimeout(() => {
+          if (isLooping) speakText(cleaned);
+        }, 550);
+      } else {
+        toastEl.classList.add('hidden');
+      }
+    };
+    utter.onerror = () => {
+      toastEl.classList.add('hidden');
+    };
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  function runGuidedShadow(text) {
+    const cleaned = (text || '').trim();
+    if (!cleaned) return;
+    stopSpeech();
+    const myToken = ++guidedShadowToken;
+    const statusEl = document.getElementById('guided-shadow-status');
+    statusEl.classList.remove('hidden');
+    statusEl.textContent = '① 第 1 步 / 3：0.80x 慢速精听（注意连读与重音）...';
+
+    speakText(cleaned, true, 0.8, () => {
+      if (myToken !== guidedShadowToken) return;
+      toastEl.classList.add('hidden');
+      statusEl.textContent = '② 第 2 步 / 3：现在轮到你！请大声跟读一遍（停顿 2.8 秒）...';
+      guidedShadowTimer = setTimeout(() => {
+        if (myToken !== guidedShadowToken) return;
+        statusEl.textContent = '③ 第 3 步 / 3：1.00x 原速复听核对节奏...';
+        speakText(cleaned, true, 1.0, () => {
+          if (myToken !== guidedShadowToken) return;
+          toastEl.classList.add('hidden');
+          statusEl.textContent = '✓ 完成一轮三步跟读！建议连练 2–3 遍形成肌肉记忆。';
+        });
+      }, 2800);
+    });
+  }
+
+  function updateAccentButtons() {
+    document.querySelectorAll('.accent-btn').forEach(btn => {
+      const active = btn.dataset.accent === state.accent;
+      btn.classList.toggle('btn-primary', active);
+      btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+    });
+    populateVoiceSelect();
+  }
+
+  function updateLoopButton() {
+    const btn = document.getElementById('btn-toggle-loop');
+    btn.textContent = isLooping ? '单句循环：开' : '单句循环：关';
+    btn.classList.toggle('btn-primary', isLooping);
+    btn.classList.toggle('btn-secondary', !isLooping);
+  }
+
+  // ==================== MICROPHONE RECORDER ====================
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let recTimerInterval = null;
+  let recSeconds = 0;
+
+  const btnRecStart = document.getElementById('btn-rec-start');
+  const btnRecStop = document.getElementById('btn-rec-stop');
+  const recStatus = document.getElementById('rec-status');
+  const recTimer = document.getElementById('rec-timer');
+  const recWrap = document.getElementById('rec-playback-wrap');
+  const recAudio = document.getElementById('rec-audio');
+  const recHint = document.getElementById('rec-hint');
+
+  function formatSec(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  btnRecStart.addEventListener('click', async () => {
+    recHint.classList.add('hidden');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      recHint.textContent = '当前预览环境未开放浏览器麦克风权限。你可以用手机录音机同步跟读，或将本页面下载后在本地浏览器打开使用录音对比。';
+      recHint.classList.remove('hidden');
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+        recAudio.src = URL.createObjectURL(blob);
+        recWrap.classList.remove('hidden');
+        stream.getTracks().forEach(t => t.stop());
+      };
+      mediaRecorder.start();
+      recSeconds = 0;
+      recTimer.textContent = '00:00';
+      recStatus.textContent = '正在录音中... 请大声跟读';
+      recStatus.className = 'font-medium text-[var(--error)]';
+      btnRecStart.disabled = true;
+      btnRecStart.classList.add('opacity-50', 'cursor-not-allowed');
+      btnRecStop.disabled = false;
+      btnRecStop.classList.remove('opacity-50', 'cursor-not-allowed');
+      recTimerInterval = setInterval(() => {
+        recSeconds++;
+        recTimer.textContent = formatSec(recSeconds);
+      }, 1000);
+    } catch {
+      recHint.textContent = '麦克风授权被拒绝或受容器沙箱限制。建议用系统语音备忘录配合左侧朗读练习跟读，效果同样极好。';
+      recHint.classList.remove('hidden');
+    }
+  });
+
+  btnRecStop.addEventListener('click', () => {
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.stop();
+    }
+    clearInterval(recTimerInterval);
+    recStatus.textContent = '录音完成，可点击下方回放对比';
+    recStatus.className = 'font-medium text-[var(--success)]';
+    btnRecStart.disabled = false;
+    btnRecStart.classList.remove('opacity-50', 'cursor-not-allowed');
+    btnRecStop.disabled = true;
+    btnRecStop.classList.add('opacity-50', 'cursor-not-allowed');
+  });
+
+  function getActiveDailyTasks() {
+    return state.dailyMode === 'overtime' ? DAILY_TASKS_OVERTIME : DAILY_TASKS;
+  }
+
+  function getAllVocabCards() {
+    return [...(state.customCards || []), ...PARAPHRASE_CARDS];
+  }
+
+  // ==================== RENDERING FUNCTIONS ====================
+  function updateKPIs() {
+    // Roadmap KPI
+    const totalMilestones = ROADMAP_PHASES.reduce((sum, p) => sum + p.milestones.length, 0);
+    const doneMilestones = Object.values(state.roadmapChecks).filter(Boolean).length;
+    const pct = Math.round((doneMilestones / totalMilestones) * 100);
+    document.getElementById('kpi-roadmap-pct').textContent = `${pct}%`;
+    document.getElementById('kpi-roadmap-bar').style.width = `${pct}%`;
+    document.getElementById('kpi-roadmap-detail').textContent = `已完成 ${doneMilestones} / ${totalMilestones} 个阶段里程碑`;
+    document.getElementById('roadmap-header-count').textContent = `${doneMilestones} / ${totalMilestones}`;
+
+    // Vocab mastered KPI (built-in + custom)
+    const allVocab = getAllVocabCards();
+    const masteredCount = allVocab.filter(c => state.vocabMastery[c.id] === 'mastered').length;
+    document.getElementById('kpi-vocab-mastered').textContent = `${masteredCount} / ${allVocab.length} 组`;
+
+    // Today KPI
+    const tasks = getActiveDailyTasks();
+    const todayDone = tasks.filter(t => state.dailyChecks[t.id]).length;
+    document.getElementById('kpi-today-done').textContent = `${todayDone} / ${tasks.length}`;
+    document.getElementById('kpi-today-mode-note').textContent = state.dailyMode === 'overtime'
+      ? '项（加班保底 15 分钟）'
+      : '项（标准 50 分钟/天）';
+    document.getElementById('kpi-streak').textContent = `累计打卡 ${state.streakDays} 天`;
+
+    const completeBtn = document.getElementById('btn-complete-day');
+    if (state.lastCompletedDate === state.todayDate) {
+      completeBtn.textContent = '✓ 今日已完成打卡';
+      completeBtn.classList.remove('btn-primary');
+      completeBtn.classList.add('btn-secondary');
+    } else {
+      completeBtn.textContent = '记录今日已完成打卡';
+      completeBtn.classList.add('btn-primary');
+      completeBtn.classList.remove('btn-secondary');
+    }
+  }
+
+  function renderDailyChecklist() {
+    const tasks = getActiveDailyTasks();
+    const heading = document.getElementById('daily-routine-heading');
+    const sub = document.getElementById('daily-routine-sub');
+    if (state.dailyMode === 'overtime') {
+      heading.textContent = '加班保底 15 分钟极简流';
+      sub.textContent = '今天很忙？花 15 分钟保住语感、不断打卡就是胜利';
+    } else {
+      heading.textContent = '每日 50 分钟标准学习流';
+      sub.textContent = '每天按顺序勾完，不用纠结今天该学什么';
+    }
+    document.querySelectorAll('.dmode-btn').forEach(btn => {
+      const active = btn.dataset.dmode === state.dailyMode;
+      btn.classList.toggle('btn-primary', active);
+      btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+    });
+
+    const container = document.getElementById('daily-checklist');
+    container.innerHTML = tasks.map(task => {
+      const checked = !!state.dailyChecks[task.id];
+      return `
+        <div class="surface-subtle rounded-lg p-3.5 flex items-start gap-3 transition-opacity ${checked ? 'opacity-70' : ''}">
+          <input type="checkbox" data-daily-id="${task.id}" ${checked ? 'checked' : ''} class="daily-check mt-1 w-4 h-4 accent-[var(--primary)] cursor-pointer shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-medium ${checked ? 'line-through text-[var(--muted-foreground)]' : ''}">${task.title}</span>
+              <span class="text-xs px-2 py-0.5 rounded tint-primary font-medium shrink-0">${task.duration}</span>
+            </div>
+            <p class="mt-1 text-xs text-[var(--muted-foreground)]">${task.desc}</p>
+          </div>
+          <button data-jump="${task.jump}" class="text-xs text-[var(--link)] hover:underline shrink-0 mt-0.5">前往 →</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  let spotlightIndex = 0;
+  function renderSpotlight() {
+    const pool = SPOTLIGHTS.filter(i => matchesLevel(i.level));
+    const list = pool.length > 0 ? pool : SPOTLIGHTS;
+    const item = list[spotlightIndex % list.length];
+    const container = document.getElementById('spotlight-container');
+    container.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs text-[var(--muted-foreground)]">${item.tag}</span>
+        ${renderLevelBadge(item.level)}
+      </div>
+      <div class="surface-subtle rounded-lg p-3.5 space-y-2">
+        <p class="text-sm font-medium leading-relaxed text-[var(--foreground)]">${item.en}</p>
+        <p class="text-xs font-mono text-[var(--muted-foreground)]">${item.ipa}</p>
+        <p class="text-xs text-[var(--muted-foreground)]">${item.zh}</p>
+        <div class="pt-1 flex flex-wrap gap-2">
+          <button class="speak-inline-btn btn-primary px-3 py-1.5 rounded-md text-xs font-medium" data-speak="${escapeAttr(item.en)}">▶ 听标准发音</button>
+          <a href="https://youglish.com/pronounce/${encodeURIComponent(item.en.split(' ').slice(0, 3).join(' '))}/english/${accentToYouglish()}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-2.5 py-1.5 rounded-md text-xs">YouGlish ↗</a>
+        </div>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)]">💡 ${item.tip}</p>
+    `;
+  }
+
+  function renderBlueprint() {
+    const grid = document.getElementById('skills-breakdown-grid');
+    grid.innerHTML = SKILLS_BLUEPRINT.map(s => `
+      <article class="surface-card rounded-xl p-5 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="text-base font-semibold">${s.name}</h3>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${s.meta}</div>
+          </div>
+          <span class="text-xs px-2.5 py-0.5 rounded-md font-medium shrink-0 ${s.badgeClass}">${s.badge}</span>
+        </div>
+        <div class="space-y-2 text-xs">
+          <div class="surface-subtle rounded-lg p-3">
+            <span class="font-semibold text-[var(--foreground)]">考试结构：</span>
+            <span class="text-[var(--muted-foreground)]">${s.structure}</span>
+          </div>
+          <div class="surface-subtle rounded-lg p-3">
+            <span class="font-semibold text-[var(--foreground)]">核心考点：</span>
+            <span class="text-[var(--muted-foreground)]">${s.core}</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] pt-1"><strong class="text-[var(--foreground)]">6.5–7.0 过关标准：</strong>${s.target65}</p>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function updateBandCalculator() {
+    const L = parseFloat(document.getElementById('calc-L').value);
+    const R = parseFloat(document.getElementById('calc-R').value);
+    const W = parseFloat(document.getElementById('calc-W').value);
+    const S = parseFloat(document.getElementById('calc-S').value);
+
+    document.getElementById('calc-val-L').textContent = L.toFixed(1);
+    document.getElementById('calc-val-R').textContent = R.toFixed(1);
+    document.getElementById('calc-val-W').textContent = W.toFixed(1);
+    document.getElementById('calc-val-S').textContent = S.toFixed(1);
+
+    const rawMapL = { '4.0': '10–12', '4.5': '13–15', '5.0': '16–17', '5.5': '18–22', '6.0': '23–25', '6.5': '26–29', '7.0': '30–31', '7.5': '32–34', '8.0': '35–36', '8.5': '37–38', '9.0': '39–40' };
+    const rawMapR = { '4.0': '10–12', '4.5': '13–14', '5.0': '15–18', '5.5': '19–22', '6.0': '23–26', '6.5': '27–29', '7.0': '30–32', '7.5': '33–34', '8.0': '35–36', '8.5': '37–38', '9.0': '39–40' };
+    document.getElementById('calc-raw-L').textContent = rawMapL[L.toFixed(1)] || '30+';
+    document.getElementById('calc-raw-R').textContent = rawMapR[R.toFixed(1)] || '30+';
+
+    const avg = (L + R + W + S) / 4;
+    const overall = Math.round(avg * 2) / 2;
+
+    document.getElementById('calc-overall').textContent = overall.toFixed(1);
+    document.getElementById('calc-avg').textContent = `四科均分 ${avg.toFixed(2)}`;
+
+    let cefr = 'CEFR B1', desc = '', tip = '';
+    if (overall < 5.5) {
+      cefr = 'CEFR B1';
+      desc = '基础交流水平：熟悉话题能抓到大意，但日常和职场开会容易卡壳或听漏细节。';
+      tip = '建议重心：先打牢第 1 阶段发音、核心 2500 词与 BBC 精听。';
+    } else if (overall < 6.5) {
+      cefr = 'CEFR B2';
+      desc = '基本胜任生活沟通：读文档和发邮件问题不大，但全英文职场会议和即兴发言仍有压力。';
+      tip = '提分建议：听力与阅读冲到 6.5–7.0 最省力，口语坚持每天 10 分钟录音。';
+    } else if (overall < 7.0) {
+      cefr = 'CEFR B2+（推荐达标线）';
+      desc = '日常与职场基本无压力！能顺畅参加英文项目沟通、听懂绝大多数母语者表达并清晰陈述方案。';
+      tip = '非常务实的 1 年目标配置：例如 听 7.0 / 读 7.0 / 写 6.0 / 说 6.5 → 总分 6.5。';
+    } else if (overall < 8.0) {
+      cefr = 'CEFR C1（高阶流利）';
+      desc = '职场与生活高度自如：能处理复杂业务讨论、即兴辩论与专业写作，偶有小瑕疵但不影响任何沟通。';
+      tip = '若 1 年内保持每天 1 小时高质量跟读与输出，完全有机会冲刺 7.0！';
+    } else {
+      cefr = 'CEFR C1+ / C2';
+      desc = '接近母语者级别的精准与流利，胜任任何全英文工作、学术与高阶谈判场景。';
+      tip = '需要长期沉浸式大量原版听读与高频真实对话输出。';
+    }
+    document.getElementById('calc-cefr').textContent = cefr;
+    document.getElementById('calc-desc').textContent = desc;
+    document.getElementById('calc-tip').textContent = tip;
+  }
+
+  function renderRoadmap() {
+    const container = document.getElementById('roadmap-phases');
+    container.innerHTML = ROADMAP_PHASES.map(p => {
+      const doneCount = p.milestones.filter(m => state.roadmapChecks[m.id]).length;
+      const pct = Math.round((doneCount / p.milestones.length) * 100);
+      const dimmed = state.level !== 'all' && p.level !== state.level;
+      return `
+        <article class="surface-card rounded-xl p-5 space-y-4 transition-opacity ${dimmed ? 'opacity-55' : ''}">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold text-[var(--primary)]">${p.phase}</span>
+                ${renderLevelBadge(p.level)}
+              </div>
+              <h3 class="text-base font-semibold">${p.title}</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">${p.goal}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-xs font-semibold tabular-nums">${doneCount} / ${p.milestones.length} 完成</span>
+              <div class="mt-1 w-28 h-2 rounded-full progress-track overflow-hidden">
+                <div class="h-full progress-fill" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="text-xs px-3 py-2 rounded-lg surface-subtle text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">本阶段重心：</strong>${p.focus}
+          </div>
+          <div class="space-y-2">
+            ${p.milestones.map(m => {
+              const checked = !!state.roadmapChecks[m.id];
+              return `
+                <label class="flex items-start gap-2.5 text-xs cursor-pointer p-2 rounded-lg hover:bg-[var(--content)] transition-colors">
+                  <input type="checkbox" data-roadmap-id="${m.id}" ${checked ? 'checked' : ''} class="roadmap-check mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0" />
+                  <span class="${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${m.text}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  let currentPronCat = 'traps';
+  function renderPronunciationCards() {
+    const grid = document.getElementById('pron-cards-grid');
+
+    // Interactive Listening Dictation Mode
+    if (currentPronCat === 'dictation') {
+      const items = DICTATION_EXERCISES.filter(d => matchesLevel(d.level));
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full surface-card rounded-xl p-8 text-center text-xs text-[var(--muted-foreground)] space-y-2">
+          <div>当前难度下暂无精听题。</div>
+          <button class="reset-level-btn btn-secondary px-3 py-1.5 rounded-lg text-xs">显示全部难度</button>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = items.map(d => {
+        const sentenceHtml = d.template.map((part, idx) => {
+          if (idx < d.answers.length) {
+            return `${part}<input type="text" data-dic-id="${d.id}" data-blank-idx="${idx}" placeholder="听写..." class="dic-input inline-block mx-1 my-0.5 px-2 py-0.5 rounded surface-card border border-[var(--border)] text-xs w-24 text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />`;
+          }
+          return part;
+        }).join('');
+
+        return `
+          <article class="surface-card rounded-xl p-5 space-y-3 flex flex-col justify-between" data-dic-card="${d.id}">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-semibold">${d.title}</h3>
+                ${renderLevelBadge(d.level)}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button class="speak-inline-btn btn-primary px-3 py-1.5 rounded-md text-xs font-medium" data-speak="${escapeAttr(d.full)}">▶ 原速听写</button>
+                <button class="speak-slow-btn btn-secondary px-2.5 py-1.5 rounded-md text-xs font-medium" data-speak="${escapeAttr(d.full)}">🐢 0.75x 慢速</button>
+              </div>
+              <div class="surface-subtle rounded-lg p-3 text-xs leading-loose text-[var(--foreground)]">
+                ${sentenceHtml}
+              </div>
+            </div>
+            <div class="space-y-2 pt-1">
+              <div class="flex flex-wrap gap-2">
+                <button class="dic-check-btn btn-primary px-3 py-1.5 rounded-md text-xs font-medium" data-dic-id="${d.id}">检查拼写</button>
+                <button class="dic-reveal-btn btn-secondary px-2.5 py-1.5 rounded-md text-xs" data-dic-id="${d.id}">查看答案与连读解析</button>
+              </div>
+              <div id="dic-fb-${d.id}" class="hidden text-xs rounded-lg p-2.5 surface-subtle space-y-1"></div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      return;
+    }
+
+    const catToLevel = { traps: 'L1', connected: 'L2', stress: 'L3' };
+    const filtered = PRONUNCIATION_ITEMS.filter(i => i.cat === currentPronCat);
+    const catLevel = catToLevel[currentPronCat] || 'L1';
+    const mismatchNote = (state.level !== 'all' && state.level !== catLevel)
+      ? `<div class="col-span-full surface-subtle rounded-lg px-4 py-2.5 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+           <span>当前分类建议难度为 <strong>${LEVEL_META[catLevel].short}</strong>（你顶部选中的是 ${LEVEL_META[state.level].short}），仍为你完整展示以便随时练习。</span>
+           <button class="reset-level-btn text-[var(--link)] hover:underline">切回全部难度</button>
+         </div>`
+      : '';
+
+    grid.innerHTML = mismatchNote + filtered.map(item => `
+      <article class="surface-card rounded-xl p-5 space-y-3 flex flex-col justify-between">
+        <div class="space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm font-semibold">${item.title}</h3>
+            ${renderLevelBadge(catLevel)}
+          </div>
+          <div class="text-xs font-mono px-2.5 py-1.5 rounded-md tint-primary inline-block">${item.pair}</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${item.tip}</p>
+
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${item.words.map(w => `
+              <button class="speak-inline-btn btn-secondary px-2.5 py-1 rounded-md text-xs font-medium" data-speak="${escapeAttr(w)}" title="点击听发音">
+                🔊 ${w}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="surface-subtle rounded-lg p-3 space-y-2 mt-2">
+          <div class="text-xs font-medium text-[var(--foreground)]">${item.sentence}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${item.zh}</div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button class="speak-inline-btn btn-primary px-3 py-1 rounded-md text-xs font-medium" data-speak="${escapeAttr(item.sentence)}">▶ 朗读整句跟读</button>
+            <button class="copy-to-studio-btn btn-secondary px-2.5 py-1 rounded-md text-xs" data-text="${escapeAttr(item.sentence)}">放到上方三步跟读</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  let currentVTopic = 'all';
+  let recallMode = false;
+  const revealedCardIds = new Set();
+
+  function renderParaphraseCards() {
+    const query = (document.getElementById('vocab-search').value || '').trim().toLowerCase();
+    const grid = document.getElementById('paraphrase-grid');
+    const allCards = getAllVocabCards();
+    const items = allCards.filter(c => {
+      if (!matchesLevel(c.level)) return false;
+      if (currentVTopic === 'custom') {
+        if (!c.isCustom) return false;
+      } else if (currentVTopic !== 'all' && c.topic !== currentVTopic) {
+        return false;
+      }
+      if (query) {
+        const hay = `${c.base} ${c.upgrades.join(' ')} ${c.zh} ${c.example}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    if (items.length === 0) {
+      grid.innerHTML = `<div class="col-span-full surface-card rounded-xl p-8 text-center text-xs text-[var(--muted-foreground)] space-y-2">
+        <div>${currentVTopic === 'custom' ? '你还没有添加自建词卡，点上方「＋ 添加我的生词 / 错题卡」开始积累吧！' : '当前难度/筛选条件下暂无词卡。'}</div>
+        ${state.level !== 'all' ? '<button class="reset-level-btn btn-secondary px-3 py-1.5 rounded-lg text-xs">显示全部难度词卡</button>' : ''}
+      </div>`;
+      return;
+    }
+
+    const topicLabels = { tech_ai: '软件开发 & AI', work: '通用职场', daily: '日常', trend: '趋势', society: '科技社会' };
+    const statusMap = {
+      new: { label: '未掌握', cls: 'surface-subtle text-[var(--muted-foreground)]' },
+      learning: { label: '熟悉中', cls: 'tint-warning' },
+      mastered: { label: '已掌握 ✓', cls: 'tint-success' }
+    };
+
+    grid.innerHTML = items.map(c => {
+      const st = state.vocabMastery[c.id] || 'new';
+      const stMeta = statusMap[st];
+      const isHidden = recallMode && !revealedCardIds.has(c.id);
+      return `
+        <article class="surface-card rounded-xl p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                ${renderLevelBadge(c.level)}
+                ${c.isCustom ? '<span class="text-xs px-2 py-0.5 rounded tint-primary font-medium shrink-0">自建</span>' : ''}
+                <span class="text-xs px-2 py-0.5 rounded surface-subtle text-[var(--muted-foreground)] shrink-0">${topicLabels[c.topic] || '通用'}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${c.isCustom ? `<button data-delete-card="${c.id}" class="delete-card-btn text-xs px-1.5 py-0.5 rounded surface-subtle text-[var(--muted-foreground)] hover:text-[var(--error)]" title="删除自建词卡">✕</button>` : ''}
+                <button data-mastery-id="${c.id}" class="mastery-cycle-btn text-xs px-2.5 py-0.5 rounded-md font-medium cursor-pointer ${stMeta.cls}" title="点击切换掌握状态">
+                  ${stMeta.label}
+                </button>
+              </div>
+            </div>
+
+            <div class="text-xs font-medium text-[var(--foreground)]">触发词 / 常见低分表达：${escapeAttr(c.base)}</div>
+
+            ${isHidden ? `
+              <button data-reveal-card="${c.id}" class="reveal-card-btn w-full py-6 rounded-lg surface-subtle border border-dashed border-[var(--primary)] text-xs font-medium text-[var(--primary)] hover:opacity-85 transition-opacity">
+                🧠 先在脑中回想地道英文表达，再点击揭晓答案
+              </button>
+            ` : `
+              <div class="flex flex-wrap gap-1.5">
+                ${c.upgrades.map(u => {
+                  const cleanWord = u.replace(/\/.*?\//g, '').replace(/（.*?）/g, '').trim();
+                  return `<button class="speak-inline-btn px-2.5 py-1 rounded-md tint-primary text-xs font-semibold hover:opacity-85" data-speak="${escapeAttr(cleanWord)}" title="点击听发音">🔊 ${escapeAttr(u)}</button>`;
+                }).join('')}
+              </div>
+              ${c.zh ? `<div class="text-xs text-[var(--muted-foreground)]">释义：${escapeAttr(c.zh)}</div>` : ''}
+            `}
+          </div>
+
+          ${isHidden ? '' : `
+            <div class="surface-subtle rounded-lg p-3 space-y-2">
+              <p class="text-xs text-[var(--foreground)] leading-relaxed">${escapeAttr(c.example || '（暂无例句，可点击上方表达直接听发音）')}</p>
+              <div class="flex flex-wrap items-center gap-2">
+                ${c.example ? `<button class="speak-inline-btn btn-secondary px-2.5 py-1 rounded text-xs" data-speak="${escapeAttr(c.example)}">▶ 听例句</button>` : ''}
+                <a href="https://youglish.com/pronounce/${encodeURIComponent(c.upgrades[0].replace(/\/.*?\//g, '').trim())}/english/${accentToYouglish()}" target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--link)] hover:underline">YouGlish 语境例句 ↗</a>
+              </div>
+            </div>
+          `}
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderSpeakingTopics() {
+    const list = document.getElementById('speaking-cards-list');
+    const items = SPEAKING_TOPICS.filter(item => matchesLevel(item.level));
+    if (items.length === 0) {
+      list.innerHTML = `<div class="surface-card rounded-xl p-8 text-center text-xs text-[var(--muted-foreground)] space-y-2">
+        <div>当前难度下暂无口语卡。</div>
+        <button class="reset-level-btn btn-secondary px-3 py-1.5 rounded-lg text-xs">显示全部难度</button>
+      </div>`;
+      return;
+    }
+    list.innerHTML = items.map(item => `
+      <article class="surface-card rounded-xl p-5 space-y-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs px-2 py-0.5 rounded tint-primary font-medium">${item.part}</span>
+            ${renderLevelBadge(item.level)}
+          </div>
+          <h3 class="text-sm sm:text-base font-semibold pt-1">${item.q}</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="surface-subtle rounded-lg p-3.5 space-y-2">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">Band 5.5 常见直译回答（偏短、词单一）</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${item.band55}</p>
+          </div>
+          <div class="surface-subtle rounded-lg p-3.5 space-y-2 border-[var(--primary)]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[var(--primary)]">Band 7.0 自然地道升级版</span>
+              <button class="speak-inline-btn btn-primary px-2.5 py-1 rounded text-xs font-medium" data-speak="${escapeAttr(item.band70)}">▶ 听示范跟读</button>
+            </div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">${item.band70}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          ${item.takeaways.map(t => `<span class="text-xs px-2.5 py-1 rounded-md surface-subtle text-[var(--muted-foreground)]">✓ ${t}</span>`).join('')}
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderWritingExpressions() {
+    const list = document.getElementById('writing-expressions-list');
+    const items = WRITING_EXPRESSIONS.filter(item => matchesLevel(item.level));
+    const display = items.length > 0 ? items : WRITING_EXPRESSIONS;
+    list.innerHTML = display.map(item => `
+      <div class="surface-subtle rounded-lg p-3 space-y-1.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${renderLevelBadge(item.level)}
+            <span class="text-xs font-semibold text-[var(--primary)]">${item.label}</span>
+          </div>
+          <button class="speak-inline-btn btn-secondary px-2 py-0.5 rounded text-xs" data-speak="${escapeAttr(item.en)}">🔊 朗读</button>
+        </div>
+        <p class="text-xs text-[var(--foreground)]">${item.en}</p>
+        <p class="text-xs text-[var(--muted-foreground)]">${item.zh}</p>
+      </div>
+    `).join('');
+  }
+
+  let currentRCat = 'all';
+  let onlyBookmarks = false;
+  function renderResources() {
+    const query = (document.getElementById('resource-search').value || '').trim().toLowerCase();
+    const grid = document.getElementById('resources-grid');
+
+    const items = PUBLIC_RESOURCES.filter(r => {
+      if (!matchesLevel(r.level)) return false;
+      if (onlyBookmarks && !state.bookmarks.includes(r.id)) return false;
+      if (currentRCat !== 'all' && r.cat !== currentRCat) return false;
+      if (query) {
+        const hay = `${r.name} ${r.desc} ${r.howto} ${r.stage}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    if (items.length === 0) {
+      grid.innerHTML = `<div class="col-span-full surface-card rounded-xl p-8 text-center text-xs text-[var(--muted-foreground)] space-y-2">
+        <div>当前难度与分类筛选下暂无资源。</div>
+        ${state.level !== 'all' ? '<button class="reset-level-btn btn-secondary px-3 py-1.5 rounded-lg text-xs">显示全部难度资源</button>' : ''}
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = items.map(r => {
+      const bookmarked = state.bookmarks.includes(r.id);
+      return `
+        <article class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <h3 class="text-sm font-semibold">${r.name}</h3>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${renderLevelBadge(r.level)}
+                  <span class="text-xs px-2 py-0.5 rounded surface-subtle text-[var(--muted-foreground)]">${r.stage}</span>
+                </div>
+              </div>
+              <button data-bookmark-id="${r.id}" class="bookmark-btn text-sm px-2 py-1 rounded-md surface-subtle ${bookmarked ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)]'}" title="${bookmarked ? '取消收藏' : '加入常用收藏'}">
+                ${bookmarked ? '★' : '☆'}
+              </button>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${r.desc}</p>
+            <div class="surface-subtle rounded-lg p-2.5 text-xs">
+              <span class="font-semibold text-[var(--foreground)]">怎么用：</span>
+              <span class="text-[var(--muted-foreground)]">${r.howto}</span>
+            </div>
+          </div>
+
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-2 rounded-lg text-xs font-medium text-center block">
+            打开官方学习入口 ↗
+          </a>
+        </article>
+      `;
+    }).join('');
+  }
+
+  // ==================== HELPERS & NAVIGATION ====================
+  function escapeAttr(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function accentToYouglish() {
+    if (state.accent === 'en-GB') return 'uk';
+    if (state.accent === 'en-AU') return 'aus';
+    return 'us';
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ==================== SPEAKING TIMER ====================
+  let speakingTimerInt = null;
+  let speakingTimerSec = 60;
+  const speakingTimerEl = document.getElementById('speaking-timer-display');
+
+  function startSpeakingTimer(seconds) {
+    clearInterval(speakingTimerInt);
+    speakingTimerSec = seconds;
+    speakingTimerEl.textContent = formatSec(speakingTimerSec);
+    speakingTimerInt = setInterval(() => {
+      speakingTimerSec--;
+      speakingTimerEl.textContent = formatSec(Math.max(0, speakingTimerSec));
+      if (speakingTimerSec <= 0) {
+        clearInterval(speakingTimerInt);
+        speakText('Time is up. Great job!', true);
+      }
+    }, 1000);
+  }
+
+  // ==================== EVENT LISTENERS ====================
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  function updateLevelButtons() {
+    document.querySelectorAll('.level-btn').forEach(btn => {
+      const active = btn.dataset.level === state.level;
+      btn.classList.toggle('btn-primary', active);
+      btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+    });
+  }
+
+  function setGlobalLevel(lvl) {
+    state.level = lvl;
+    saveState();
+    updateLevelButtons();
+    renderSpotlight();
+    renderRoadmap();
+    renderPronunciationCards();
+    renderParaphraseCards();
+    renderSpeakingTopics();
+    renderWritingExpressions();
+    renderResources();
+  }
+
+  // Global Level Switcher
+  document.querySelectorAll('.level-btn').forEach(btn => {
+    btn.addEventListener('click', () => setGlobalLevel(btn.dataset.level));
+  });
+
+  // Accent Switcher
+  document.querySelectorAll('.accent-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.accent = btn.dataset.accent;
+      saveState();
+      updateAccentButtons();
+      renderSpotlight();
+      renderParaphraseCards();
+    });
+  });
+
+  // Delegated clicks across main
+  document.addEventListener('click', e => {
+    if (e.target.closest('.reset-level-btn')) {
+      setGlobalLevel('all');
+      return;
+    }
+
+    const jumpBtn = e.target.closest('[data-jump]');
+    if (jumpBtn) {
+      switchTab(jumpBtn.dataset.jump);
+      return;
+    }
+
+    const speakBtn = e.target.closest('.speak-inline-btn');
+    if (speakBtn) {
+      speakText(speakBtn.dataset.speak);
+      return;
+    }
+
+    const copyBtn = e.target.closest('.copy-to-studio-btn');
+    if (copyBtn) {
+      const input = document.getElementById('custom-tts-input');
+      input.value = copyBtn.dataset.text;
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      runGuidedShadow(copyBtn.dataset.text);
+      return;
+    }
+
+    const masteryBtn = e.target.closest('.mastery-cycle-btn');
+    if (masteryBtn) {
+      const id = masteryBtn.dataset.masteryId;
+      const order = ['new', 'learning', 'mastered'];
+      const cur = state.vocabMastery[id] || 'new';
+      state.vocabMastery[id] = order[(order.indexOf(cur) + 1) % order.length];
+      saveState();
+      renderParaphraseCards();
+      updateKPIs();
+      return;
+    }
+
+    const bmBtn = e.target.closest('.bookmark-btn');
+    if (bmBtn) {
+      const id = bmBtn.dataset.bookmarkId;
+      if (state.bookmarks.includes(id)) {
+        state.bookmarks = state.bookmarks.filter(x => x !== id);
+      } else {
+        state.bookmarks.push(id);
+      }
+      saveState();
+      renderResources();
+    }
+  });
+
+  // Daily Checkboxes & Streak
+  document.addEventListener('change', e => {
+    if (e.target.classList.contains('daily-check')) {
+      state.dailyChecks[e.target.dataset.dailyId] = e.target.checked;
+      saveState();
+      renderDailyChecklist();
+      updateKPIs();
+    } else if (e.target.classList.contains('roadmap-check')) {
+      state.roadmapChecks[e.target.dataset.roadmapId] = e.target.checked;
+      saveState();
+      renderRoadmap();
+      updateKPIs();
+    }
+  });
+
+  document.getElementById('btn-complete-day').addEventListener('click', () => {
+    if (state.lastCompletedDate !== state.todayDate) {
+      state.streakDays += 1;
+      state.lastCompletedDate = state.todayDate;
+      getActiveDailyTasks().forEach(t => { state.dailyChecks[t.id] = true; });
+      saveState();
+      renderDailyChecklist();
+      updateKPIs();
+    }
+  });
+
+  document.getElementById('btn-reset-today').addEventListener('click', () => {
+    state.dailyChecks = {};
+    saveState();
+    renderDailyChecklist();
+    updateKPIs();
+  });
+
+  document.getElementById('btn-next-spotlight').addEventListener('click', () => {
+    spotlightIndex = (spotlightIndex + 1) % SPOTLIGHTS.length;
+    renderSpotlight();
+  });
+
+  // Band Calculator Listeners
+  ['calc-L', 'calc-R', 'calc-W', 'calc-S'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateBandCalculator);
+  });
+
+  // Pronunciation Controls
+  const rateSlider = document.getElementById('tts-rate');
+  const rateLabel = document.getElementById('tts-rate-label');
+  rateSlider.value = state.rate;
+  function updateRateLabel() {
+    const r = parseFloat(rateSlider.value);
+    const note = r <= 0.8 ? '慢速精听' : r <= 1.0 ? '自然偏慢' : '考场原速';
+    rateLabel.textContent = `${r.toFixed(2)}x（${note}）`;
+  }
+  updateRateLabel();
+  rateSlider.addEventListener('input', () => {
+    state.rate = parseFloat(rateSlider.value);
+    saveState();
+    updateRateLabel();
+  });
+
+  document.getElementById('btn-toggle-loop').addEventListener('click', () => {
+    isLooping = !isLooping;
+    updateLoopButton();
+  });
+  document.getElementById('btn-stop-all').addEventListener('click', stopSpeech);
+  document.getElementById('btn-stop-speech').addEventListener('click', stopSpeech);
+
+  document.getElementById('btn-play-custom').addEventListener('click', () => {
+    speakText(document.getElementById('custom-tts-input').value);
+  });
+  document.querySelectorAll('.sample-sentence-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('custom-tts-input').value = btn.dataset.text;
+      speakText(btn.dataset.text);
+    });
+  });
+
+  document.getElementById('btn-lookup-youglish').addEventListener('click', () => {
+    const val = document.getElementById('custom-tts-input').value.trim();
+    const query = val.split(/\s+/).slice(0, 4).join(' ') || 'efficiency';
+    window.open(`https://youglish.com/pronounce/${encodeURIComponent(query)}/english/${accentToYouglish()}`, '_blank', 'noopener,noreferrer');
+  });
+
+  document.getElementById('btn-lookup-cambridge').addEventListener('click', () => {
+    const val = document.getElementById('custom-tts-input').value.trim();
+    const firstWord = (val.match(/[a-zA-Z-]+/) || ['efficiency'])[0].toLowerCase();
+    window.open(`https://dictionary.cambridge.org/dictionary/english-chinese-simplified/${encodeURIComponent(firstWord)}`, '_blank', 'noopener,noreferrer');
+  });
+
+  document.querySelectorAll('.pron-cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentPronCat = btn.dataset.pronCat;
+      document.querySelectorAll('.pron-cat-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderPronunciationCards();
+    });
+  });
+
+  // Vault Sub-tabs & Filters
+  document.querySelectorAll('.vault-sub-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.vaultSub;
+      document.querySelectorAll('.vault-sub-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.vault-panel').forEach(p => p.classList.toggle('hidden', p.id !== `vault-${target}`));
+    });
+  });
+
+  document.querySelectorAll('.vtopic-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentVTopic = btn.dataset.vtopic;
+      document.querySelectorAll('.vtopic-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderParaphraseCards();
+    });
+  });
+  document.getElementById('vocab-search').addEventListener('input', renderParaphraseCards);
+
+  document.getElementById('btn-timer-prep').addEventListener('click', () => startSpeakingTimer(60));
+  document.getElementById('btn-timer-talk').addEventListener('click', () => startSpeakingTimer(120));
+  document.getElementById('btn-timer-stop').addEventListener('click', () => {
+    clearInterval(speakingTimerInt);
+    speakingTimerEl.textContent = '01:00';
+  });
+
+  document.getElementById('btn-read-peel').addEventListener('click', () => {
+    speakText('One major advantage of remote work is the substantial reduction in commuting time. Without spending hours in traffic, employees can allocate more energy to deep work and personal well-being. For instance, many software teams report higher productivity when engineers work from home two days a week. Therefore, flexible work arrangements benefit both staff morale and organizational output.');
+  });
+
+  // Resources Filters
+  document.querySelectorAll('.rcat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentRCat = btn.dataset.rcat;
+      document.querySelectorAll('.rcat-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderResources();
+    });
+  });
+  document.getElementById('resource-search').addEventListener('input', renderResources);
+  document.getElementById('btn-filter-bookmarks').addEventListener('click', e => {
+    onlyBookmarks = !onlyBookmarks;
+    e.currentTarget.classList.toggle('active', onlyBookmarks);
+    renderResources();
+  });
+
+  // Backup / Restore JSON
+  document.getElementById('btn-export-data').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ielts-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('input-import-data').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(reader.result);
+        state = { ...structuredClone(defaultState), ...imported };
+        saveState();
+        initAll();
+        alert('学习进度已成功恢复！');
+      } catch {
+        alert('文件格式无效，请选择之前导出的 JSON 备份文件。');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  // ==================== BEGINNER 3-MIN DIAGNOSTIC ====================
+  let diagRecommendedLevel = 'L1';
+
+  function syncDiagnosticUI() {
+    const body = document.getElementById('diag-body');
+    const toggleBtn = document.getElementById('btn-toggle-diag');
+    const badge = document.getElementById('diag-status-badge');
+    if (state.diagCompleted && state.diagLevel) {
+      badge.textContent = `已完成摸底 · 推荐 ${LEVEL_META[state.diagLevel].short}`;
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+    body.classList.toggle('hidden', !!state.diagCollapsed);
+    toggleBtn.textContent = state.diagCollapsed ? '展开摸底测试' : '收起测试';
+  }
+
+  document.getElementById('btn-toggle-diag').addEventListener('click', () => {
+    state.diagCollapsed = !state.diagCollapsed;
+    saveState();
+    syncDiagnosticUI();
+  });
+
+  document.getElementById('btn-diag-audio').addEventListener('click', () => {
+    speakText('Thanks for calling the Innovation Hub. Our next onboarding workshop will be held on Thursday, and you only need to pay forty-five pounds for the materials, which includes a full digital handbook.', true, 0.92);
+  });
+
+  document.getElementById('btn-submit-diag').addEventListener('click', () => {
+    let score = 0;
+
+    // Q1
+    const q1Val = (document.getElementById('diag-q1').value || '').trim().toLowerCase();
+    const q1Ok = q1Val === '45' || q1Val === 'forty-five' || q1Val === 'forty five' || q1Val === '£45';
+    if (q1Ok) score++;
+    const fb1 = document.getElementById('diag-fb-1');
+    fb1.classList.remove('hidden');
+    fb1.innerHTML = q1Ok
+      ? '<span class="text-[var(--success)] font-medium">✓ 回答正确（£45）！</span> 原句："pay forty-five pounds" → 题干同义替换成了 "Workshop fee"。'
+      : '<span class="text-[var(--error)] font-medium">✗ 正确答案是 45。</span> 原句："you only need to pay forty-five pounds"。雅思听力常把 pay 替换成 fee，且考数字辨音！';
+
+    // Q2
+    const q2Sel = document.querySelector('input[name="diag-q2"]:checked');
+    const q2Ok = q2Sel && q2Sel.value === 'NOT GIVEN';
+    if (q2Ok) score++;
+    const fb2 = document.getElementById('diag-fb-2');
+    fb2.classList.remove('hidden');
+    fb2.innerHTML = q2Ok
+      ? '<span class="text-[var(--success)] font-medium">✓ 选对了（NOT GIVEN）！</span> 原文只说报告“未统计薪资差异”，既没说高也没说低，这就是 NOT GIVEN 与 FALSE 的核心区别。'
+      : '<span class="text-[var(--error)] font-medium">✗ 正确答案是 NOT GIVEN。</span> 小白最常错选 FALSE！FALSE 表示“原文明确相反”，而原文说的是 did not measure（未提及），因此必须是 NOT GIVEN。';
+
+    // Q3
+    const q3Sel = document.querySelector('input[name="diag-q3"]:checked');
+    const q3Ok = q3Sel && q3Sel.value === 'A';
+    if (q3Ok) score++;
+    const fb3 = document.getElementById('diag-fb-3');
+    fb3.classList.remove('hidden');
+    fb3.innerHTML = q3Ok
+      ? '<span class="text-[var(--success)] font-medium">✓ 准确命中（A）！</span> sharp decline = dropped dramatically，latency = response times。雅思阅读和听力 80% 靠这种同义改写。'
+      : '<span class="text-[var(--error)] font-medium">✗ 正确答案是 A。</span> sharp decline 对应 dropped dramatically，latency（延迟）对应 response times（响应时间）。';
+
+    // Q4
+    const q4Sel = document.querySelector('input[name="diag-q4"]:checked');
+    const q4Ok = q4Sel && q4Sel.value === 'B';
+    if (q4Ok) score++;
+    const fb4 = document.getElementById('diag-fb-4');
+    fb4.classList.remove('hidden');
+    fb4.innerHTML = q4Ok
+      ? '<span class="text-[var(--success)] font-medium">✓ 地道精准（B）！</span> 先共情（I see where you\'re coming from）再委婉提担忧（slightly concerned），职场和雅思口语都极加分。'
+      : '<span class="text-[var(--error)] font-medium">✗ 正确答案是 B。</span> A/C 属于生硬直译，在职场会显得无礼，在雅思口语中也只能拿 5.5 分左右。';
+
+    diagRecommendedLevel = score <= 2 ? 'L1' : score === 3 ? 'L2' : 'L3';
+    state.diagCompleted = true;
+    state.diagLevel = diagRecommendedLevel;
+    saveState();
+    syncDiagnosticUI();
+
+    const resultBar = document.getElementById('diag-result-bar');
+    const resultText = document.getElementById('diag-result-text');
+    resultBar.classList.remove('hidden');
+    resultText.innerHTML = `摸底得分 <strong>${score} / 4</strong> → 推荐从 <strong>${LEVEL_META[diagRecommendedLevel].short}</strong> 起步！你已经体验完雅思最核心的 4 大考点了。`;
+  });
+
+  document.getElementById('btn-apply-diag-level').addEventListener('click', () => {
+    setGlobalLevel(diagRecommendedLevel);
+    state.diagCollapsed = true;
+    saveState();
+    syncDiagnosticUI();
+  });
+
+  // Daily Standard / Overtime Mode Switcher
+  document.querySelectorAll('.dmode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.dailyMode = btn.dataset.dmode;
+      saveState();
+      renderDailyChecklist();
+      updateKPIs();
+    });
+  });
+
+  // Guided 3-step shadowing button
+  document.getElementById('btn-guided-shadow').addEventListener('click', () => {
+    runGuidedShadow(document.getElementById('custom-tts-input').value);
+  });
+
+  // Active Recall Flip Mode & Custom Card Creator
+  function updateRecallButton() {
+    const btn = document.getElementById('btn-toggle-recall');
+    btn.textContent = recallMode
+      ? '👁 自测翻面模式：开（点击卡片揭晓答案）'
+      : '👁 自测翻面模式：关（先遮挡后回忆）';
+    btn.classList.toggle('btn-primary', recallMode);
+    btn.classList.toggle('btn-secondary', !recallMode);
+  }
+
+  document.getElementById('btn-toggle-recall').addEventListener('click', () => {
+    recallMode = !recallMode;
+    revealedCardIds.clear();
+    updateRecallButton();
+    renderParaphraseCards();
+  });
+
+  const addCardForm = document.getElementById('add-card-form');
+  document.getElementById('btn-toggle-add-card').addEventListener('click', () => {
+    addCardForm.classList.toggle('hidden');
+  });
+  document.getElementById('btn-cancel-add-card').addEventListener('click', () => {
+    addCardForm.classList.add('hidden');
+  });
+
+  addCardForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const base = document.getElementById('new-card-base').value.trim();
+    const upgradesRaw = document.getElementById('new-card-upgrades').value.trim();
+    if (!base || !upgradesRaw) return;
+    const upgrades = upgradesRaw.split(/[,，]/).map(s => s.trim()).filter(Boolean);
+    if (upgrades.length === 0) return;
+
+    const newCard = {
+      id: `custom_${Date.now()}`,
+      isCustom: true,
+      level: document.getElementById('new-card-level').value,
+      topic: document.getElementById('new-card-topic').value,
+      base,
+      upgrades,
+      zh: document.getElementById('new-card-zh').value.trim(),
+      example: document.getElementById('new-card-example').value.trim()
+    };
+    state.customCards.unshift(newCard);
+    saveState();
+    addCardForm.reset();
+    addCardForm.classList.add('hidden');
+    renderParaphraseCards();
+    updateKPIs();
+  });
+
+  // Delegated listeners for slow speak, dictation check/reveal, card flip & delete
+  document.addEventListener('click', e => {
+    const slowBtn = e.target.closest('.speak-slow-btn');
+    if (slowBtn) {
+      speakText(slowBtn.dataset.speak, true, 0.75);
+      return;
+    }
+
+    const revealBtn = e.target.closest('.reveal-card-btn');
+    if (revealBtn) {
+      revealedCardIds.add(revealBtn.dataset.revealCard);
+      renderParaphraseCards();
+      return;
+    }
+
+    const delBtn = e.target.closest('.delete-card-btn');
+    if (delBtn) {
+      const id = delBtn.dataset.deleteCard;
+      state.customCards = (state.customCards || []).filter(c => c.id !== id);
+      delete state.vocabMastery[id];
+      saveState();
+      renderParaphraseCards();
+      updateKPIs();
+      return;
+    }
+
+    const dicCheck = e.target.closest('.dic-check-btn');
+    if (dicCheck) {
+      const id = dicCheck.dataset.dicId;
+      const ex = DICTATION_EXERCISES.find(x => x.id === id);
+      if (!ex) return;
+      const inputs = document.querySelectorAll(`.dic-input[data-dic-id="${id}"]`);
+      let correct = 0;
+      inputs.forEach(inp => {
+        const idx = parseInt(inp.dataset.blankIdx, 10);
+        const expected = ex.answers[idx].toLowerCase().trim();
+        const got = (inp.value || '').toLowerCase().trim();
+        const ok = got === expected;
+        if (ok) correct++;
+        inp.style.borderColor = ok ? 'var(--success)' : 'var(--error)';
+      });
+      const fb = document.getElementById(`dic-fb-${id}`);
+      fb.classList.remove('hidden');
+      fb.innerHTML = correct === ex.answers.length
+        ? `<div class="text-[var(--success)] font-semibold">✓ 全对（${correct}/${ex.answers.length}）！</div><div>${ex.zh}</div><div class="text-[var(--muted-foreground)]">💡 ${ex.note}</div>`
+        : `<div class="text-[var(--warning)] font-semibold">答对 ${correct}/${ex.answers.length} 个空，标红的空格再听 0.75x 慢速试一次，或点击「查看答案」。</div>`;
+      return;
+    }
+
+    const dicReveal = e.target.closest('.dic-reveal-btn');
+    if (dicReveal) {
+      const id = dicReveal.dataset.dicId;
+      const ex = DICTATION_EXERCISES.find(x => x.id === id);
+      if (!ex) return;
+      const inputs = document.querySelectorAll(`.dic-input[data-dic-id="${id}"]`);
+      inputs.forEach(inp => {
+        const idx = parseInt(inp.dataset.blankIdx, 10);
+        inp.value = ex.answers[idx];
+        inp.style.borderColor = 'var(--primary)';
+      });
+      const fb = document.getElementById(`dic-fb-${id}`);
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<div class="font-medium text-[var(--foreground)]">完整原句：${ex.full}</div><div class="text-[var(--muted-foreground)]">${ex.zh}</div><div class="text-[var(--muted-foreground)]">💡 ${ex.note}</div>`;
+    }
+  });
+
+  // ==================== AI EXAMINER PROMPT GENERATOR ====================
+  let currentGraderMode = 'task2';
+  const graderTopicEl = document.getElementById('grader-topic');
+  const graderDraftEl = document.getElementById('grader-draft');
+  const graderOutputEl = document.getElementById('grader-output');
+
+  const GRADER_SAMPLES = {
+    task2: {
+      topic: 'Some people believe remote work brings more benefits than drawbacks to companies and employees. To what extent do you agree or disagree?',
+      draft: 'In recent years, working from home has become very popular in technology companies. I agree that remote work has more advantages. First, employees can save a lot of time on commuting, so they feel less tired and work better. However, some managers worry that communication becomes slower when team members are not in the same office.'
+    },
+    task1: {
+      topic: 'Write an email to your engineering manager explaining why a feature release needs to be delayed by two days due to an unexpected database bug.',
+      draft: 'Hi Alex, I am writing to tell you we found a big bug in the database today. We need two more days to fix it before release. Sorry for the delay, please let me know if this is okay.'
+    },
+    speaking: {
+      topic: 'IELTS Speaking Part 2: Describe a software or AI tool you use at work.',
+      draft: 'I want to talk about an AI coding tool I use every day. It helps me write code faster and find bugs. Sometimes it gives wrong answers so I still need to check carefully. In general, it saves me a lot of time.'
+    },
+    workplace: {
+      topic: 'PR Review / 架构讨论邮件：建议团队先重构缓存层再加新功能',
+      draft: 'I think we should not add new features now because the cache code is very messy and slow. If we refactor it first, the system will be more stable later.'
+    }
+  };
+
+  function buildGraderPrompt() {
+    const topic = graderTopicEl.value.trim() || '（请在此填入题目或沟通场景）';
+    const draft = graderDraftEl.value.trim() || '（请在此粘贴你的英文草稿或口语转写稿）';
+    const modeDesc = {
+      task2: '你是一位严格的雅思官方写作考官（IELTS Writing Task 2）。请严格按照官方 4 项评分标准（Task Response、Coherence & Cohesion、Lexical Resource、Grammatical Range & Accuracy）为下面的文章估分（精确到 0.5 分）。',
+      task1: '你是一位严格的雅思官方写作考官（IELTS Writing Task 1）。请按官方 4 项评分标准（Task Achievement、Coherence & Cohesion、Lexical Resource、Grammatical Range & Accuracy）估分并重点检查数据描述/书信语气是否恰当。',
+      speaking: '你是一位温和但严谨的雅思官方口语考官（IELTS Speaking）。下面是我的口语回答转写稿，请按流利连贯、词汇搭配、语法准确度估分（并提醒可能的中式直译与发音重音注意词）。',
+      workplace: '你是一位母语为英语的资深跨国科技公司 Staff Engineer。请帮我润色下面这段职场英文沟通内容，让它既专业礼貌又简洁地道（不要过度学术化）。'
+    };
+
+    graderOutputEl.value = `${modeDesc[currentGraderMode]}
+
+【题目 / 场景】
+${topic}
+
+【我的英文草稿】
+${draft}
+
+【请按以下 4 步用中文讲解 + 英文示范输出】
+1. 综合预估分数（及 4 项小分）与最拉分的 2 个核心问题；
+2. 逐句批改：指出语法错误、中式直译（Chinglish）和用词单一之处；
+3. 给出保留我原意、但达到 Band 7.0（地道自然，不堆砌生僻词）的完整改写版本；
+4. 提取 3 个我这次最值得记住的高频搭配（Collocations）并附中文释义，方便我收录进个人词卡。`;
+  }
+
+  document.querySelectorAll('.gmode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentGraderMode = btn.dataset.gmode;
+      document.querySelectorAll('.gmode-btn').forEach(b => b.classList.toggle('active', b === btn));
+      buildGraderPrompt();
+    });
+  });
+
+  document.getElementById('btn-fill-grader-sample').addEventListener('click', () => {
+    const s = GRADER_SAMPLES[currentGraderMode] || GRADER_SAMPLES.task2;
+    graderTopicEl.value = s.topic;
+    graderDraftEl.value = s.draft;
+    buildGraderPrompt();
+  });
+
+  graderTopicEl.addEventListener('input', buildGraderPrompt);
+  graderDraftEl.addEventListener('input', buildGraderPrompt);
+
+  document.getElementById('btn-copy-prompt').addEventListener('click', async () => {
+    const btn = document.getElementById('btn-copy-prompt');
+    const text = graderOutputEl.value;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      graderOutputEl.select();
+      document.execCommand('copy');
+    }
+    btn.textContent = '✓ 已复制，去粘贴给 AI 吧！';
+    setTimeout(() => { btn.textContent = '📋 一键复制 Prompt'; }, 2000);
+  });
+
+  // ==================== THEME TOGGLE ====================
+  const themeBtn = document.getElementById('btn-theme-toggle');
+  function syncThemeButton() {
+    const isDark = document.documentElement.classList.contains('dark');
+    themeBtn.textContent = isDark ? '☀️' : '🌙';
+    themeBtn.title = isDark ? '切换到浅色模式' : '切换到深色模式';
+  }
+  themeBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('ielts_hub_theme', isDark ? 'dark' : 'light'); } catch {}
+    syncThemeButton();
+  });
+
+  // ==================== LIVE FREE DICTIONARY API ====================
+  const dictResultEl = document.getElementById('dict-api-result');
+  let lastDictEntry = null;
+
+  document.getElementById('btn-dict-api').addEventListener('click', async () => {
+    const raw = (document.getElementById('custom-tts-input').value || '').trim();
+    const match = raw.match(/[a-zA-Z]+(?:-[a-zA-Z]+)?/);
+    const word = (match ? match[0] : '').toLowerCase();
+    if (!word) {
+      dictResultEl.classList.remove('hidden');
+      dictResultEl.innerHTML = '<span class="text-[var(--warning)]">请先在上方输入框输入一个英文单词（如 latency、scalability、perspective）。</span>';
+      return;
+    }
+
+    dictResultEl.classList.remove('hidden');
+    dictResultEl.innerHTML = `<span class="text-[var(--muted-foreground)]">正在查询 <strong>${escapeAttr(word)}</strong> 的真人音标与词典 MP3...</span>`;
+
+    try {
+      const resp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+      if (!resp.ok) throw new Error('not_found');
+      const data = await resp.json();
+      const entry = data[0];
+      const phonetics = (entry.phonetics || []).filter(p => p.text || p.audio);
+      const ipaText = entry.phonetic || (phonetics.find(p => p.text) || {}).text || '';
+      const audios = phonetics.filter(p => p.audio);
+      const meanings = (entry.meanings || []).slice(0, 2);
+      const firstDef = meanings[0]?.definitions?.[0]?.definition || '';
+      const firstExample = meanings.flatMap(m => m.definitions || []).find(d => d.example)?.example || '';
+
+      lastDictEntry = { word: entry.word, ipa: ipaText, def: firstDef, example: firstExample };
+
+      const audioButtons = audios.slice(0, 2).map((p, i) => {
+        const tag = p.audio.includes('-uk') ? '🇬🇧 英音真人 MP3' : p.audio.includes('-us') ? '🇺🇸 美音真人 MP3' : `🔊 真人 MP3 #${i + 1}`;
+        return `<button class="play-mp3-btn btn-primary px-2.5 py-1 rounded text-xs font-medium" data-mp3="${escapeAttr(p.audio)}">${tag}</button>`;
+      }).join('');
+
+      const defsHtml = meanings.map(m => {
+        const d = m.definitions?.[0];
+        if (!d) return '';
+        return `<div><span class="font-semibold text-[var(--primary)]">${escapeAttr(m.partOfSpeech)}</span> · ${escapeAttr(d.definition)}${d.example ? `<div class="text-[var(--muted-foreground)] italic mt-0.5">e.g. "${escapeAttr(d.example)}"</div>` : ''}</div>`;
+      }).join('');
+
+      dictResultEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-sm font-bold text-[var(--foreground)]">${escapeAttr(entry.word)}</span>
+            ${ipaText ? `<span class="font-mono text-[var(--primary)]">${escapeAttr(ipaText)}</span>` : ''}
+            ${audioButtons || '<span class="text-[var(--muted-foreground)]">（该词暂无 MP3，可使用上方 TTS 或剑桥词典）</span>'}
+          </div>
+          <button id="btn-save-dict-card" class="btn-secondary px-2.5 py-1 rounded text-xs font-medium">＋ 存入我的词卡</button>
+        </div>
+        <div class="space-y-1.5 pt-1 border-t border-[var(--border)]">${defsHtml}</div>
+      `;
+    } catch {
+      dictResultEl.innerHTML = `<span class="text-[var(--muted-foreground)]">未在 Free Dictionary API 查到 <strong>${escapeAttr(word)}</strong>（若是整句或专有名词，请只选单个词或直接点击右侧「剑桥词典 ↗ / YouGlish ↗」）。</span>`;
+    }
+  });
+
+  document.addEventListener('click', e => {
+    const mp3Btn = e.target.closest('.play-mp3-btn');
+    if (mp3Btn) {
+      const audio = new Audio(mp3Btn.dataset.mp3);
+      audio.play().catch(() => {});
+      return;
+    }
+    if (e.target.closest('#btn-save-dict-card') && lastDictEntry) {
+      const card = {
+        id: `custom_${Date.now()}`,
+        isCustom: true,
+        level: state.level === 'all' ? 'L2' : state.level,
+        topic: 'work',
+        base: `${lastDictEntry.word}（查词收录）`,
+        upgrades: [lastDictEntry.ipa ? `${lastDictEntry.word} ${lastDictEntry.ipa}` : lastDictEntry.word],
+        zh: lastDictEntry.def,
+        example: lastDictEntry.example
+      };
+      state.customCards.unshift(card);
+      saveState();
+      renderParaphraseCards();
+      updateKPIs();
+      const saveBtn = document.getElementById('btn-save-dict-card');
+      if (saveBtn) saveBtn.textContent = '✓ 已存入我的词卡';
+    }
+  });
+
+  // ==================== INITIALIZE ====================
+  function initAll() {
+    syncThemeButton();
+    syncDiagnosticUI();
+    updateLevelButtons();
+    updateAccentButtons();
+    updateLoopButton();
+    updateRecallButton();
+    buildGraderPrompt();
+    renderDailyChecklist();
+    renderSpotlight();
+    renderBlueprint();
+    updateBandCalculator();
+    renderRoadmap();
+    renderPronunciationCards();
+    renderParaphraseCards();
+    renderSpeakingTopics();
+    renderWritingExpressions();
+    renderResources();
+    updateKPIs();
+  }
+
+  initAll();
+})();
+</script>
+</body>
+</html>

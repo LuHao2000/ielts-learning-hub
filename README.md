@@ -24,7 +24,9 @@
   - 写作 PEEL 万能结构 + 图表/书信高频句型；
   - **AI 考官批改 Prompt 生成器**（一键复制给任意 AI 按雅思官方 4 项标准估分改写）。
 - **精选公开资源入口**：直链 British Council、BBC Learning English、YouGlish、Cambridge Dictionary、MIT OCW、Anthropic/DeepMind 工程博客、Software Engineering Daily 等免费公开资源。
-- **浅色/深色主题 + 本地进度备份**：所有进度、自建词卡与收藏保存在浏览器 `localStorage`，支持随时导出/导入 JSON 跨设备同步。
+- **浅色/深色主题 + 跨设备免费云同步**：
+  - 点击右上角 **「☁️ 云同步」**，填入仅含 `gist` 权限的 GitHub Token，即可将所有进度、打卡和自建词卡自动同步到你自己的 **GitHub 私有（Secret）Gist**，换电脑或手机粘贴同一个 Token 自动识别并拉取（Token 仅存本机浏览器，不进代码仓库）；
+  - 同时保留本地 `localStorage` 与手动 JSON 导出/导入备份。
 
 ---
 

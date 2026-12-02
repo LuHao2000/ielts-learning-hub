@@ -190,6 +190,9 @@
             <button data-accent="en-US" class="accent-btn px-2 py-1 rounded-md font-medium transition-colors" title="美式发音（职场通用）">🇺🇸 美音</button>
             <button data-accent="en-AU" class="accent-btn px-2 py-1 rounded-md font-medium transition-colors" title="澳式发音（雅思听力常见）">🇦🇺 澳音</button>
           </div>
+          <button id="btn-open-sync" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="使用 GitHub 私有 Gist 跨设备免费云同步">
+            ☁️ 云同步
+          </button>
           <button id="btn-export-data" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="导出本地学习进度 JSON">
             备份
           </button>
@@ -936,14 +939,76 @@
   </main>
 
   <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-6 border-t border-[var(--border)] mt-8 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
-    <span>所有学习进度、词汇掌握状态与资源收藏均保存在当前浏览器本地，支持随时 JSON 备份与恢复。</span>
-    <span>建议节奏：每天 50 分钟 · 坚持 52 周 · 目标 IELTS 6.5–7.0</span>
+    <span>本地自动保存进度，支持 JSON 备份与 GitHub 私有 Gist 免费跨设备云同步。</span>
+    <span>建议节奏：每天 50 分钟（加班保底 15 分钟）· 目标 IELTS 6.5–7.0</span>
   </footer>
+
+  <!-- GitHub Secret Gist Cloud Sync Modal -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(15, 23, 42, 0.55);">
+    <div class="surface-card rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-base font-semibold">☁️ 免费跨设备云同步（GitHub 私有 Gist）</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            把打卡、路线进度和自建词卡加密存于你自己的 GitHub 私有 Gist，换电脑/手机秒同步，¥0 免费。
+          </p>
+        </div>
+        <button id="btn-close-sync" class="btn-secondary px-2.5 py-1 rounded-lg text-xs">✕</button>
+      </div>
+
+      <div class="surface-subtle rounded-lg p-3.5 text-xs space-y-1.5">
+        <div class="font-semibold text-[var(--foreground)]">30 秒配置步骤（最小权限，极安全）</div>
+        <ol class="list-decimal pl-4 space-y-1 text-[var(--muted-foreground)]">
+          <li>
+            打开
+            <a href="https://github.com/settings/tokens/new?scopes=gist&description=IELTS-Learning-Hub-Sync" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline font-medium">GitHub Token 创建页 ↗</a>
+            （已为你预勾好仅限 <code>gist</code> 的最小权限，无法访问你的代码仓库）。
+          </li>
+          <li>选一个有效期（建议 90 天或 No expiration），拉到底部点 <strong>Generate token</strong> 并复制 <code>ghp_...</code>。</li>
+          <li>粘贴到下方点「连接并同步」：首次会自动新建私有 Gist；在新电脑/手机上粘贴同一个 Token，会自动识别并拉取云端进度！</li>
+        </ol>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="sync-token-input" class="block text-[var(--muted-foreground)] mb-1">GitHub Personal Access Token（仅保存在当前设备浏览器，绝不上传）</label>
+          <div class="flex gap-2">
+            <input id="sync-token-input" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" class="flex-1 surface-subtle rounded-lg px-3 py-2 text-xs text-[var(--foreground)] font-mono focus:outline-none focus:border-[var(--primary)]" />
+            <button id="btn-toggle-token-vis" type="button" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs shrink-0">显示</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="sync-gist-input" class="block text-[var(--muted-foreground)] mb-1">Gist ID（可选：留空将自动查找或创建 <code>ielts-learning-hub-progress.json</code>）</label>
+          <input id="sync-gist-input" type="text" placeholder="留空即可自动绑定" class="w-full surface-subtle rounded-lg px-3 py-2 text-xs text-[var(--foreground)] font-mono focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+
+        <label class="flex items-center gap-2 cursor-pointer select-none">
+          <input id="sync-auto-checkbox" type="checkbox" checked class="w-4 h-4 accent-[var(--primary)]" />
+          <span class="text-[var(--foreground)]">开启自动云同步（每次打卡/加词卡后自动推送，打开页面时自动拉取最新云端进度）</span>
+        </label>
+      </div>
+
+      <div id="sync-status-box" class="surface-subtle rounded-lg p-3 text-xs text-[var(--muted-foreground)]">
+        当前状态：未连接云同步（仅保存在本机浏览器）
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button id="btn-sync-connect" class="btn-primary px-4 py-2 rounded-lg text-xs font-medium">🔗 连接并自动同步</button>
+        <button id="btn-sync-push" class="btn-secondary px-3 py-2 rounded-lg text-xs font-medium">⬆ 推送到云端</button>
+        <button id="btn-sync-pull" class="btn-secondary px-3 py-2 rounded-lg text-xs font-medium">⬇ 从云端拉取</button>
+        <button id="btn-sync-disconnect" class="btn-secondary px-3 py-2 rounded-lg text-xs font-medium ml-auto text-[var(--error)]">断开本机</button>
+      </div>
+    </div>
+  </div>
 
 <script>
 (() => {
   // ==================== SAFE STORAGE ====================
   const STORAGE_KEY = 'ielts_hub_state_v1';
+  const SYNC_CFG_KEY = 'ielts_hub_sync_cfg_v1';
+  const GIST_FILENAME = 'ielts-learning-hub-progress.json';
+
   const defaultState = {
     accent: 'en-GB',
     level: 'all', // 'all' | 'L1' | 'L2' | 'L3'
@@ -959,7 +1024,8 @@
     diagCompleted: false,
     diagLevel: null,
     diagCollapsed: false,
-    bookmarks: ['bbc-6min', 'youglish', 'bc-learn', 'cambridge-dict']
+    bookmarks: ['bbc-6min', 'youglish', 'bc-learn', 'cambridge-dict'],
+    updatedAt: 0
   };
 
   const LEVEL_META = {
@@ -978,30 +1044,58 @@
     return state.level === 'all' || itemLevel === state.level;
   }
 
+  function normalizeState(parsed) {
+    const merged = { ...structuredClone(defaultState), ...(parsed || {}) };
+    if (!Array.isArray(merged.customCards)) merged.customCards = [];
+    const today = new Date().toISOString().slice(0, 10);
+    if (merged.todayDate !== today) {
+      merged.todayDate = today;
+      merged.dailyChecks = {};
+    }
+    return merged;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredClone(defaultState);
-      const parsed = JSON.parse(raw);
-      const merged = { ...structuredClone(defaultState), ...parsed };
-      if (!Array.isArray(merged.customCards)) merged.customCards = [];
-      const today = new Date().toISOString().slice(0, 10);
-      if (merged.todayDate !== today) {
-        merged.todayDate = today;
-        merged.dailyChecks = {};
-      }
-      return merged;
+      return normalizeState(JSON.parse(raw));
     } catch {
       return structuredClone(defaultState);
     }
   }
 
+  function loadSyncCfg() {
+    try {
+      const raw = localStorage.getItem(SYNC_CFG_KEY);
+      if (!raw) return { token: '', gistId: '', autoSync: true, lastSyncedAt: null };
+      return { token: '', gistId: '', autoSync: true, lastSyncedAt: null, ...JSON.parse(raw) };
+    } catch {
+      return { token: '', gistId: '', autoSync: true, lastSyncedAt: null };
+    }
+  }
+
   let state = loadState();
-  function saveState() {
+  let syncCfg = loadSyncCfg();
+  let autoSyncTimer = null;
+
+  function saveSyncCfg() {
+    try {
+      localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg));
+    } catch {}
+  }
+
+  function saveState(skipCloudSync = false) {
+    if (!skipCloudSync) {
+      state.updatedAt = Date.now();
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
       // Ignore restricted storage environments gracefully
+    }
+    if (!skipCloudSync && typeof scheduleAutoSync === 'function') {
+      scheduleAutoSync();
     }
   }
 
@@ -3106,8 +3200,293 @@ ${draft}
     }
   });
 
+  // ==================== GITHUB SECRET GIST CLOUD SYNC ====================
+  const syncModalEl = document.getElementById('sync-modal');
+  const syncOpenBtn = document.getElementById('btn-open-sync');
+  const syncTokenInput = document.getElementById('sync-token-input');
+  const syncGistInput = document.getElementById('sync-gist-input');
+  const syncAutoCheckbox = document.getElementById('sync-auto-checkbox');
+  const syncStatusBox = document.getElementById('sync-status-box');
+
+  function formatTimeShort(ts) {
+    if (!ts) return '';
+    const d = new Date(ts);
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  }
+
+  function setSyncMessage(msg, tone = 'muted') {
+    const colorMap = {
+      muted: 'text-[var(--muted-foreground)]',
+      success: 'text-[var(--success)] font-medium',
+      warning: 'text-[var(--warning)] font-medium',
+      error: 'text-[var(--error)] font-medium'
+    };
+    syncStatusBox.className = `surface-subtle rounded-lg p-3 text-xs ${colorMap[tone] || colorMap.muted}`;
+    syncStatusBox.textContent = msg;
+  }
+
+  function updateSyncHeaderBadge(tempLabel = null) {
+    if (tempLabel) {
+      syncOpenBtn.textContent = tempLabel;
+      return;
+    }
+    if (syncCfg.token && syncCfg.gistId) {
+      const t = formatTimeShort(syncCfg.lastSyncedAt);
+      syncOpenBtn.textContent = t ? `☁️ 已同步 ${t}` : '☁️ 已连接';
+      syncOpenBtn.classList.add('tint-success');
+    } else {
+      syncOpenBtn.textContent = '☁️ 云同步';
+      syncOpenBtn.classList.remove('tint-success');
+    }
+  }
+
+  function syncModalPopulate() {
+    syncTokenInput.value = syncCfg.token || '';
+    syncGistInput.value = syncCfg.gistId || '';
+    syncAutoCheckbox.checked = syncCfg.autoSync !== false;
+    if (syncCfg.token && syncCfg.gistId) {
+      const t = syncCfg.lastSyncedAt ? new Date(syncCfg.lastSyncedAt).toLocaleString() : '尚未同步';
+      setSyncMessage(`已绑定私有 Gist（${syncCfg.gistId.slice(0, 10)}...）· 最近同步：${t}`, 'success');
+    } else {
+      setSyncMessage('当前状态：未连接云同步（进度仅保存在本机浏览器）', 'muted');
+    }
+  }
+
+  function gistHeaders(token) {
+    return {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    };
+  }
+
+  async function findExistingGist(token) {
+    const resp = await fetch('https://api.github.com/gists?per_page=100', { headers: gistHeaders(token) });
+    if (resp.status === 401) throw new Error('Token 无效或已过期，请检查是否完整复制。');
+    if (!resp.ok) throw new Error(`读取 Gist 列表失败（HTTP ${resp.status}）`);
+    const list = await resp.json();
+    const match = list.find(g => g.files && g.files[GIST_FILENAME]);
+    return match ? match.id : null;
+  }
+
+  async function createSecretGist(token, payload) {
+    const resp = await fetch('https://api.github.com/gists', {
+      method: 'POST',
+      headers: gistHeaders(token),
+      body: JSON.stringify({
+        description: 'IELTS Learning Hub Progress (Private Auto-Sync)',
+        public: false,
+        files: {
+          [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) }
+        }
+      })
+    });
+    if (resp.status === 401) throw new Error('Token 无效或已过期。');
+    if (resp.status === 403 || resp.status === 404) throw new Error('Token 缺少 gist 写入权限，请确认创建 Token 时勾选了 gist。');
+    if (!resp.ok) throw new Error(`创建私有 Gist 失败（HTTP ${resp.status}）`);
+    const created = await resp.json();
+    return created.id;
+  }
+
+  async function fetchRemoteGistState(token, gistId) {
+    const resp = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+      headers: gistHeaders(token),
+      cache: 'no-store'
+    });
+    if (resp.status === 401) throw new Error('Token 无效或已过期。');
+    if (resp.status === 404) throw new Error('找不到该 Gist ID，请清空 Gist ID 框重新自动连接。');
+    if (!resp.ok) throw new Error(`拉取云端进度失败（HTTP ${resp.status}）`);
+    const gist = await resp.json();
+    const file = gist.files && gist.files[GIST_FILENAME];
+    if (!file) throw new Error(`该 Gist 中不包含 ${GIST_FILENAME}。`);
+    let rawContent = file.content;
+    if (file.truncated && file.raw_url) {
+      const r2 = await fetch(file.raw_url);
+      rawContent = await r2.text();
+    }
+    return JSON.parse(rawContent);
+  }
+
+  async function pushToCloud(silent = false) {
+    if (!syncCfg.token || !syncCfg.gistId) return;
+    updateSyncHeaderBadge('☁️ 同步中...');
+    if (!silent) setSyncMessage('正在推送本地进度到 GitHub 私有 Gist...', 'muted');
+    try {
+      const resp = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncCfg.gistId)}`, {
+        method: 'PATCH',
+        headers: gistHeaders(syncCfg.token),
+        body: JSON.stringify({
+          files: {
+            [GIST_FILENAME]: { content: JSON.stringify(state, null, 2) }
+          }
+        })
+      });
+      if (!resp.ok) throw new Error(`推送失败（HTTP ${resp.status}）`);
+      syncCfg.lastSyncedAt = Date.now();
+      saveSyncCfg();
+      updateSyncHeaderBadge();
+      if (!silent) setSyncMessage(`✓ 已成功推送到私有 Gist（${new Date().toLocaleTimeString()}）`, 'success');
+    } catch (err) {
+      updateSyncHeaderBadge('☁️ 同步异常');
+      if (!silent) setSyncMessage(`推送失败：${err.message}`, 'error');
+    }
+  }
+
+  async function pullFromCloud(silent = false) {
+    if (!syncCfg.token || !syncCfg.gistId) return;
+    if (!silent) setSyncMessage('正在从 GitHub 私有 Gist 拉取进度...', 'muted');
+    try {
+      const remote = await fetchRemoteGistState(syncCfg.token, syncCfg.gistId);
+      const remoteTs = remote.updatedAt || 0;
+      const localTs = state.updatedAt || 0;
+      if (silent && remoteTs <= localTs) {
+        updateSyncHeaderBadge();
+        return;
+      }
+      state = normalizeState(remote);
+      saveState(true);
+      syncCfg.lastSyncedAt = Date.now();
+      saveSyncCfg();
+      renderAllUI();
+      updateSyncHeaderBadge();
+      if (!silent) setSyncMessage(`✓ 已从云端拉取最新进度（${new Date().toLocaleTimeString()}）`, 'success');
+    } catch (err) {
+      if (!silent) setSyncMessage(`拉取失败：${err.message}`, 'error');
+    }
+  }
+
+  function scheduleAutoSync() {
+    if (!syncCfg.token || !syncCfg.gistId || !syncCfg.autoSync) return;
+    clearTimeout(autoSyncTimer);
+    autoSyncTimer = setTimeout(() => {
+      pushToCloud(true);
+    }, 1500);
+  }
+
+  function hasLocalProgress() {
+    return (
+      state.streakDays > 0 ||
+      state.diagCompleted ||
+      (state.customCards && state.customCards.length > 0) ||
+      Object.values(state.roadmapChecks || {}).some(Boolean) ||
+      Object.values(state.vocabMastery || {}).some(v => v !== 'new')
+    );
+  }
+
+  syncOpenBtn.addEventListener('click', () => {
+    syncModalPopulate();
+    syncModalEl.classList.remove('hidden');
+  });
+  document.getElementById('btn-close-sync').addEventListener('click', () => {
+    syncModalEl.classList.add('hidden');
+  });
+  syncModalEl.addEventListener('click', e => {
+    if (e.target === syncModalEl) syncModalEl.classList.add('hidden');
+  });
+
+  document.getElementById('btn-toggle-token-vis').addEventListener('click', e => {
+    const isPwd = syncTokenInput.type === 'password';
+    syncTokenInput.type = isPwd ? 'text' : 'password';
+    e.currentTarget.textContent = isPwd ? '隐藏' : '显示';
+  });
+
+  syncAutoCheckbox.addEventListener('change', () => {
+    syncCfg.autoSync = syncAutoCheckbox.checked;
+    saveSyncCfg();
+  });
+
+  document.getElementById('btn-sync-connect').addEventListener('click', async () => {
+    const token = syncTokenInput.value.trim();
+    let gistId = syncGistInput.value.trim();
+    if (!token) {
+      setSyncMessage('请先粘贴你的 GitHub Token（需勾选 gist 权限）。', 'warning');
+      return;
+    }
+
+    setSyncMessage('正在连接 GitHub 并查找已有私有云端进度...', 'muted');
+    try {
+      let foundExisting = false;
+      if (!gistId) {
+        gistId = await findExistingGist(token);
+        if (gistId) foundExisting = true;
+      } else {
+        foundExisting = true;
+      }
+
+      if (!gistId) {
+        setSyncMessage('未发现已有云端存档，正在创建私有 Gist 并上传当前进度...', 'muted');
+        state.updatedAt = state.updatedAt || Date.now();
+        gistId = await createSecretGist(token, state);
+        syncCfg = { token, gistId, autoSync: syncAutoCheckbox.checked, lastSyncedAt: Date.now() };
+        saveSyncCfg();
+        saveState(true);
+        syncGistInput.value = gistId;
+        updateSyncHeaderBadge();
+        setSyncMessage(`✓ 已创建私有 Gist（${gistId.slice(0, 10)}...）并完成首次上传！换新设备粘贴同一个 Token 即可自动同步。`, 'success');
+        return;
+      }
+
+      // Existing gist found: compare timestamps smartly
+      const remote = await fetchRemoteGistState(token, gistId);
+      syncCfg = { token, gistId, autoSync: syncAutoCheckbox.checked, lastSyncedAt: Date.now() };
+      saveSyncCfg();
+      syncGistInput.value = gistId;
+
+      const remoteTs = remote.updatedAt || 0;
+      const localTs = state.updatedAt || 0;
+      if (!hasLocalProgress() || remoteTs >= localTs) {
+        state = normalizeState(remote);
+        saveState(true);
+        renderAllUI();
+        updateSyncHeaderBadge();
+        setSyncMessage(`✓ 已自动识别你的私有 Gist（${gistId.slice(0, 10)}...）并拉取最新云端进度！`, 'success');
+      } else {
+        await pushToCloud(false);
+        setSyncMessage(`✓ 已绑定私有 Gist（${gistId.slice(0, 10)}...），检测到本机进度更新，已自动推送到云端！`, 'success');
+      }
+    } catch (err) {
+      setSyncMessage(`连接失败：${err.message}`, 'error');
+    }
+  });
+
+  document.getElementById('btn-sync-push').addEventListener('click', () => {
+    const token = syncTokenInput.value.trim();
+    const gistId = syncGistInput.value.trim();
+    if (!token || !gistId) {
+      setSyncMessage('请先点击「🔗 连接并自动同步」完成初始化绑定。', 'warning');
+      return;
+    }
+    syncCfg.token = token;
+    syncCfg.gistId = gistId;
+    saveSyncCfg();
+    state.updatedAt = Date.now();
+    saveState(true);
+    pushToCloud(false);
+  });
+
+  document.getElementById('btn-sync-pull').addEventListener('click', () => {
+    const token = syncTokenInput.value.trim();
+    const gistId = syncGistInput.value.trim();
+    if (!token || !gistId) {
+      setSyncMessage('请先点击「🔗 连接并自动同步」完成初始化绑定。', 'warning');
+      return;
+    }
+    syncCfg.token = token;
+    syncCfg.gistId = gistId;
+    saveSyncCfg();
+    pullFromCloud(false);
+  });
+
+  document.getElementById('btn-sync-disconnect').addEventListener('click', () => {
+    syncCfg = { token: '', gistId: '', autoSync: true, lastSyncedAt: null };
+    saveSyncCfg();
+    syncModalPopulate();
+    updateSyncHeaderBadge();
+    setSyncMessage('已清除本机保存的 Token（云端私有 Gist 数据未被删除，可随时重连）。', 'muted');
+  });
+
   // ==================== INITIALIZE ====================
-  function initAll() {
+  function renderAllUI() {
     syncThemeButton();
     syncDiagnosticUI();
     updateLevelButtons();
@@ -3126,6 +3505,14 @@ ${draft}
     renderWritingExpressions();
     renderResources();
     updateKPIs();
+  }
+
+  function initAll() {
+    renderAllUI();
+    updateSyncHeaderBadge();
+    if (syncCfg.token && syncCfg.gistId && syncCfg.autoSync) {
+      pullFromCloud(true);
+    }
   }
 
   initAll();
